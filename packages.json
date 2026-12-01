@@ -121,7 +121,7 @@
     }
   },
   "sharpemu": {
-    "version": "0.0.8-ember",
+    "version": "0.0.8-release.2",
     "kind": "archive",
     "architectures": [
       "amd64"
@@ -129,8 +129,8 @@
     "description": "Sharpemu",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/sharpemu/sharpemu/releases/download/v0.0.8-ember/sharpemu-0.0.8-ember-linux-x64.tar.gz",
-        "sha256": "f7908fc1d3d7bfacd44f60cc6d9c9d2b9f868b21e5cdf29b0deca6e7084b62c4"
+        "url": "https://github.com/sharpemu/sharpemu/releases/download/v0.0.8-release.2/sharpemu-0.0.8-release.2-linux-x64.tar.gz",
+        "sha256": "fffdf8744670b7bf8477ee28af18c909a95fb4ac355a7784f6570ab59f70c070"
       }
     },
     "entry": "SharpEmu",
@@ -317,7 +317,7 @@
     "build_depends": "debhelper, cmake, git, python3, python3-pip, python3-tomli, python3-yaml, python3-venv, meson, ninja-build, pkg-config, libepoxy-dev, libpixman-1-dev, libsdl2-dev, libsamplerate0-dev, zlib1g-dev, libssl-dev, libpcap-dev, libslirp-dev, libvulkan-dev, libusb-1.0-0-dev, libcurl4-gnutls-dev, libpipewire-0.3-dev, clang-21, lld-21, llvm-21"
   },
   "fresh": {
-    "version": "0.5.9-1",
+    "version": "0.5.10-1",
     "kind": "deb",
     "architectures": [
       "amd64"
@@ -326,8 +326,8 @@
     "deb_name": "fresh-editor",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/sinelaw/fresh/releases/download/v0.5.9/fresh-editor_0.5.9-1_amd64.deb",
-        "sha256": "4b8367344ba83befbce3233d16da2096cec54c388c6e1ffe5d4394bae46d7efe"
+        "url": "https://github.com/sinelaw/fresh/releases/download/v0.5.10/fresh-editor_0.5.10-1_amd64.deb",
+        "sha256": "4b0933df8325e5eb9f93a67595d06f0f6b45c11e58a3eb05509a0f41bacc7228"
       }
     },
     "track": {
@@ -378,7 +378,7 @@
     }
   },
   "discord": {
-    "version": "1.0.171",
+    "version": "1.0.172",
     "kind": "deb",
     "architectures": [
       "amd64"
@@ -387,8 +387,8 @@
     "deb_name": "discord",
     "downloads": {
       "amd64": {
-        "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.171/Discord.deb",
-        "sha256": "d9a091f1b3afbdf18ee341b52b75fbb62db21f1e18a6a87ad68da54fd6ec4a10"
+        "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.172/Discord.deb",
+        "sha256": "a46c23b7a1710bdbdc0afb4f9529835459e3daaf24cdc77a695502c0e45511eb"
       }
     },
     "track": {
