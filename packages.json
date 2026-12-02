@@ -25,7 +25,7 @@
     }
   },
   "chatgpt": {
-    "version": "26.1120.50957",
+    "version": "26.1123.91003",
     "kind": "deb",
     "architectures": [
       "amd64",
@@ -34,12 +34,12 @@
     "description": "Chatgpt",
     "downloads": {
       "amd64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1120.50957_amd64.deb",
-        "sha256": "e8ab38df96d6070fd5d4582a606490637728243bb529e9edae19b3f0a6e664d2"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1123.91003_amd64.deb",
+        "sha256": "d94b3cc6827226e2f90e5d4ba3c5edfb27e214b6d76ed94d1dbd2b4eafc27579"
       },
       "arm64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1120.50957_arm64.deb",
-        "sha256": "d11adb9a13d21bc5f514885924207af0e8689a978328550e3a43895a69603d89"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1123.91003_arm64.deb",
+        "sha256": "5c334778512cd77f006b905bc75f29d5c29646e230646a39145816b0bff2e28d"
       }
     },
     "track": {
@@ -47,7 +47,7 @@
     }
   },
   "codex": {
-    "version": "0.172.0",
+    "version": "0.173.0",
     "kind": "archive",
     "architectures": [
       "amd64",
@@ -56,12 +56,12 @@
     "description": "Codex",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.172.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
-        "sha256": "63e3b00065ed7f62166d0522e17f663cb866a31d80d03e63365482ed34a1d991"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.173.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "9ea3669c8878de6578d8ad86653362d9f06b2bc285247a15857a7f845ce13dec"
       },
       "arm64": {
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.172.0/codex-package-aarch64-unknown-linux-musl.tar.gz",
-        "sha256": "faf17b8071927f33346a805dc8cb45de4e08c0d75cf0e5e68cecddca28b8861e"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.173.0/codex-package-aarch64-unknown-linux-musl.tar.gz",
+        "sha256": "607daed39194a57a0ce487e8dd201004c7648e2a07e7bda7d03a275f03e1a24c"
       }
     },
     "entry": "bin/codex",
@@ -73,7 +73,7 @@
     }
   },
   "lichii": {
-    "version": "410",
+    "version": "457",
     "architectures": [
       "amd64",
       "arm64"
@@ -89,12 +89,12 @@
     "build_depends": "squashfs-tools, libfontconfig1, libharfbuzz0b, libfribidi0, libegl1, libopengl0, libusb-1.0-0",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/zortos293/Lichii/releases/download/build-410/lichii-linux-x86_64.AppImage",
-        "sha256": "90cf654a17d2faa07e4898383cc7c63d01d551973f11b49e8e6a3c7ffe8533bd"
+        "url": "https://github.com/zortos293/Lichii/releases/download/build-457/lichii-linux-x86_64.AppImage",
+        "sha256": "8da458d5c6ed58164ed629f10d12ace206d528be6a00d1cd40f2a91def9169be"
       },
       "arm64": {
-        "url": "https://github.com/zortos293/Lichii/releases/download/build-410/lichii-linux-aarch64.AppImage",
-        "sha256": "2a128d5509a729590ffc6ca0d738a6843a7bb7f675307cf0ba9047be7030350f"
+        "url": "https://github.com/zortos293/Lichii/releases/download/build-457/lichii-linux-aarch64.AppImage",
+        "sha256": "700f94d514901abf88247e80c15b0dc204e23ceeffc8a6e83b3ec5d8fa0ce8bc"
       }
     }
   },
