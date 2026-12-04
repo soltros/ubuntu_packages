@@ -47,7 +47,7 @@
     }
   },
   "codex": {
-    "version": "0.173.0",
+    "version": "0.174.0",
     "kind": "archive",
     "architectures": [
       "amd64",
@@ -56,12 +56,12 @@
     "description": "Codex",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.173.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
-        "sha256": "9ea3669c8878de6578d8ad86653362d9f06b2bc285247a15857a7f845ce13dec"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "c354d08714521549f1b7f68de00c1eceab1672ef621f421e803ba056a7a51013"
       },
       "arm64": {
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.173.0/codex-package-aarch64-unknown-linux-musl.tar.gz",
-        "sha256": "607daed39194a57a0ce487e8dd201004c7648e2a07e7bda7d03a275f03e1a24c"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-aarch64-unknown-linux-musl.tar.gz",
+        "sha256": "9f1bb312a958178ac3e08a1cadb39a9f1a7eaa8db49de69108e53c4500a5e90a"
       }
     },
     "entry": "bin/codex",
@@ -99,7 +99,7 @@
     }
   },
   "recomplauncher": {
-    "version": "0.90.0-beta.70",
+    "version": "0.95.0-beta.1",
     "kind": "deb",
     "architectures": [
       "amd64"
@@ -110,8 +110,8 @@
     "revision": "2soltros1",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/elripalda/RecompLauncher/releases/download/v0.90.0-beta.70/RecompLauncher_0.90.0-beta.70_amd64.deb",
-        "sha256": "c5fe87be1f642cb89160e7bca70621bde4a07325021b94bb58ffe126e8856c99"
+        "url": "https://github.com/elripalda/RecompLauncher/releases/download/v0.95.0-beta.1/RecompLauncher_0.95.0-beta.1_amd64.deb",
+        "sha256": "fea88b971da79ae84bbc78641d9a24a42547caff22786b978beb9d38b311688c"
       }
     },
     "track": {
@@ -241,14 +241,14 @@
     "patch": "addwater"
   },
   "hideout": {
-    "version": "0.9.13",
+    "version": "0.9.14",
     "kind": "dub",
     "architectures": [
       "amd64"
     ],
     "description": "Hideout",
     "repo": "trikko/hideout",
-    "rev": "v0.9.13",
+    "rev": "fef705a362baf75e0ec893893b6226a115b03f25",
     "track": {
       "kind": "release",
       "repo": "trikko/hideout",
