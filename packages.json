@@ -142,7 +142,7 @@
     }
   },
   "waterfox": {
-    "version": "6.7.9",
+    "version": "6.7.10",
     "kind": "archive",
     "architectures": [
       "amd64",
@@ -151,12 +151,12 @@
     "description": "Waterfox",
     "downloads": {
       "amd64": {
-        "url": "https://cdn.waterfox.com/waterfox/releases/6.7.9/Linux_x86_64/waterfox-6.7.9.tar.bz2",
-        "sha256": "b528cca5e96a2d9676b021277c1cb632f9e10dbfa27e845866278754e0c8c5b6"
+        "url": "https://cdn.waterfox.com/waterfox/releases/6.7.10/Linux_x86_64/waterfox-6.7.10.tar.bz2",
+        "sha256": "e22b00ec2c52b53d8d82791472a0e7d36c82ee8ef88f7aa6c112577453aaaeb7"
       },
       "arm64": {
-        "url": "https://cdn.waterfox.com/waterfox/releases/6.7.9/Linux_aarch64/waterfox-6.7.9.tar.bz2",
-        "sha256": "6586b715b4ac92e6e4cede5347e20a1d3a456f8fe6651b193411325a66e2e261"
+        "url": "https://cdn.waterfox.com/waterfox/releases/6.7.10/Linux_aarch64/waterfox-6.7.10.tar.bz2",
+        "sha256": "ee1cd6e74604217472c8c55881efbd3915d69397ed9079e5b29548ded0ae7d36"
       }
     },
     "strip": 1,
@@ -299,7 +299,7 @@
     }
   },
   "xemu": {
-    "version": "0.8.139",
+    "version": "0.8.140",
     "kind": "xemu",
     "architectures": [
       "amd64",
@@ -307,7 +307,7 @@
     ],
     "description": "Native original Xbox emulator",
     "repo": "xemu-project/xemu",
-    "rev": "aa54c34cae1c09410d74c69a44210a9867fe2d16",
+    "rev": "04ff7fb4a750496e311498550bfb8ce5f54b7534",
     "revision": "2soltros1",
     "track": {
       "kind": "release",
