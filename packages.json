@@ -1,6 +1,6 @@
 {
   "brave": {
-    "version": "1.100.62",
+    "version": "1.101.63",
     "kind": "deb",
     "architectures": [
       "amd64",
@@ -9,12 +9,12 @@
     "description": "Brave",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/brave/brave-browser/releases/download/v1.100.62/brave-browser_1.100.62_amd64.deb",
-        "sha256": "e27933119cbdea1effe55b03177bb83909a414a9776144bd2dd4a2e8ca137155"
+        "url": "https://github.com/brave/brave-browser/releases/download/v1.101.63/brave-browser_1.101.63_amd64.deb",
+        "sha256": "8db33b1a10e22976d1f5fd5f10de43c9b9c8dc45a2de7fcd271e20e6de650396"
       },
       "arm64": {
-        "url": "https://github.com/brave/brave-browser/releases/download/v1.100.62/brave-browser_1.100.62_arm64.deb",
-        "sha256": "c93ad0647f3fbde461a0fc2281e74c728ff6422fcef0b54dfb5780dd912dc3a6"
+        "url": "https://github.com/brave/brave-browser/releases/download/v1.101.63/brave-browser_1.101.63_arm64.deb",
+        "sha256": "a67e5e09f17dd40bc024f73d8e83f46acfcea788bf0a4a157af34023bcb007cc"
       }
     },
     "deb_name": "brave-browser",
@@ -25,7 +25,7 @@
     }
   },
   "chatgpt": {
-    "version": "26.1201.41126",
+    "version": "26.1204.51411",
     "kind": "deb",
     "architectures": [
       "amd64",
@@ -34,12 +34,12 @@
     "description": "Chatgpt",
     "downloads": {
       "amd64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1201.41126_amd64.deb",
-        "sha256": "d36ae731696996058332c2b03961c19e752e5c33015d425b8068c25f87695aa6"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1204.51411_amd64.deb",
+        "sha256": "cdff488cc528d4ddcf74356d5a809ddd139e8e8d8b7f4cce3e309a439c553871"
       },
       "arm64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1201.41126_arm64.deb",
-        "sha256": "d7bb5810b4f79c50b9cb6af1e7841ab6b202ea8593f80f02e103d68a86604c5b"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1204.51411_arm64.deb",
+        "sha256": "c81cfc61fba6479d9747f2d942c910f9a00771b1eb72f6034b661cfc06c75305"
       }
     },
     "track": {
@@ -47,7 +47,7 @@
     }
   },
   "codex": {
-    "version": "0.174.0",
+    "version": "0.175.0",
     "kind": "archive",
     "architectures": [
       "amd64",
@@ -56,12 +56,12 @@
     "description": "Codex",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
-        "sha256": "c354d08714521549f1b7f68de00c1eceab1672ef621f421e803ba056a7a51013"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.175.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "b9ee41b79c26c8317001828fc6dd4ea30b38c8b191ec53ae8d56bf3148672281"
       },
       "arm64": {
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-aarch64-unknown-linux-musl.tar.gz",
-        "sha256": "9f1bb312a958178ac3e08a1cadb39a9f1a7eaa8db49de69108e53c4500a5e90a"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.175.0/codex-package-aarch64-unknown-linux-musl.tar.gz",
+        "sha256": "6eae104bf6fe9db0ab2549bd24153433e3cd85072a8f9a608de4071d49992c98"
       }
     },
     "entry": "bin/codex",
@@ -317,7 +317,7 @@
     "build_depends": "debhelper, cmake, git, python3, python3-pip, python3-tomli, python3-yaml, python3-venv, meson, ninja-build, pkg-config, libepoxy-dev, libpixman-1-dev, libsdl2-dev, libsamplerate0-dev, zlib1g-dev, libssl-dev, libpcap-dev, libslirp-dev, libvulkan-dev, libusb-1.0-0-dev, libcurl4-gnutls-dev, libpipewire-0.3-dev, clang-21, lld-21, llvm-21"
   },
   "fresh": {
-    "version": "0.5.10-1",
+    "version": "0.5.11-1",
     "kind": "deb",
     "architectures": [
       "amd64"
@@ -326,8 +326,8 @@
     "deb_name": "fresh-editor",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/sinelaw/fresh/releases/download/v0.5.10/fresh-editor_0.5.10-1_amd64.deb",
-        "sha256": "4b0933df8325e5eb9f93a67595d06f0f6b45c11e58a3eb05509a0f41bacc7228"
+        "url": "https://github.com/sinelaw/fresh/releases/download/v0.5.11/fresh-editor_0.5.11-1_amd64.deb",
+        "sha256": "4af6810342e7953c915801fd0a08ca33076da3a2c8779a799ef20b81ced1f181"
       }
     },
     "track": {
