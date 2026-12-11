@@ -20,9 +20,9 @@ Targets: Ubuntu/Kubuntu 26.04 (`resolute`), Ubuntu/Kubuntu 26.10 (`stonking`). E
 | `bitwarden` | Bitwarden password manager | 2026.10.4 | amd64 | Upstream native DEB | Upstream release_asset; daily assigned issue | [packages.json](packages.json) |
 | `brave-browser` | Brave | 1.101.63 | amd64, arm64 | Upstream native DEB; adapted for existing package identity/repository | Upstream release; daily assigned issue | [packages.json](packages.json) |
 | `browserclaw` | BrowserOS (BrowserClaw) browser | 155.0.8318.26 | amd64 | Upstream native DEB | Upstream release_asset; daily assigned issue | [packages.json](packages.json) |
-| `chatgpt` | Chatgpt | 26.1204.51411 | amd64, arm64 | Upstream native DEB | Upstream chatgpt; daily assigned issue | [packages.json](packages.json) |
-| `codex` | Codex | 0.175.0 | amd64, arm64 | Upstream native binary archive | Upstream release; daily assigned issue | [packages.json](packages.json) |
-| `discord` | Discord desktop client | 1.0.173 | amd64 | Upstream native DEB | Upstream discord; daily assigned issue | [packages.json](packages.json) |
+| `chatgpt` | Chatgpt | 26.1209.21633 | amd64, arm64 | Upstream native DEB | Upstream chatgpt; daily assigned issue | [packages.json](packages.json) |
+| `codex` | Codex | 0.177.0 | amd64, arm64 | Upstream native binary archive | Upstream release; daily assigned issue | [packages.json](packages.json) |
+| `discord` | Discord desktop client | 1.0.174 | amd64 | Upstream native DEB | Upstream discord; daily assigned issue | [packages.json](packages.json) |
 | `fresh-editor` | Fresh terminal editor | 0.5.11-1 | amd64 | Upstream native DEB | Upstream release_asset; daily assigned issue | [packages.json](packages.json) |
 | `hellonzb` | HelloNzb Java Swing Usenet NZB downloader | 1.5.1 | amd64 | Pinned Java application with desktop launcher | Locally maintained source | [packages.json](packages.json) |
 | `hideout` | Hideout | 0.9.14 | amd64 | D source build | Upstream release; daily assigned issue | [packages.json](packages.json) |
