@@ -25,7 +25,7 @@
     }
   },
   "chatgpt": {
-    "version": "26.1209.21633",
+    "version": "26.1209.22210",
     "kind": "deb",
     "architectures": [
       "amd64",
@@ -34,12 +34,12 @@
     "description": "Chatgpt",
     "downloads": {
       "amd64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1209.21633_amd64.deb",
-        "sha256": "6c77f91499b4c264a414bee114ab697880a8491c9629556bc29483ed2148ea8b"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1209.22210_amd64.deb",
+        "sha256": "80ed3f1ca4cc4f3e7cc7d8c47bc3ecf834bce2e66a7dae156710153631c287ba"
       },
       "arm64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1209.21633_arm64.deb",
-        "sha256": "dc83768db88328eb165c698d6b7dd01de0623e32af461c6e2201f33382863f73"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1209.22210_arm64.deb",
+        "sha256": "e752bb239787c772c6dc896a33de677618c74500ae0b1dafe6b633c3d628d25c"
       }
     },
     "track": {
@@ -47,7 +47,7 @@
     }
   },
   "codex": {
-    "version": "0.177.0",
+    "version": "0.177.3",
     "kind": "archive",
     "architectures": [
       "amd64",
@@ -56,12 +56,12 @@
     "description": "Codex",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.177.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
-        "sha256": "7bf8e24fce34ac461b4b4feb99030831ed083ee39c3a326faadf57b75eefae14"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "385ad23ba6e5c83fecd3dba8e01f03b1aa3f86d183e0828a0e7af8699f0db850"
       },
       "arm64": {
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.177.0/codex-package-aarch64-unknown-linux-musl.tar.gz",
-        "sha256": "470157800043d61edb7f411a006143ac0950c8bc3cae2204e727df8e5b65deed"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-aarch64-unknown-linux-musl.tar.gz",
+        "sha256": "a2cc80cb84f729216d0c52304acb358cde6f0899b15306bbc81e995ecee55002"
       }
     },
     "entry": "bin/codex",
@@ -73,7 +73,7 @@
     }
   },
   "lichii": {
-    "version": "596",
+    "version": "650",
     "architectures": [
       "amd64",
       "arm64"
@@ -89,12 +89,12 @@
     "build_depends": "squashfs-tools, libfontconfig1, libharfbuzz0b, libfribidi0, libegl1, libopengl0, libusb-1.0-0",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/zortos293/Lichii/releases/download/build-596/lichii-linux-x86_64.AppImage",
-        "sha256": "fa0483dc02b86c0c0b04afa22f967a523af4839309e71242dfc7ceeb0bded8ec"
+        "url": "https://github.com/zortos293/Lichii/releases/download/build-650/lichii-linux-x86_64.AppImage",
+        "sha256": "cb3927b245f9f9d8f030dde6055942de4d14a11f16242a315f8e9e1dddc8359e"
       },
       "arm64": {
-        "url": "https://github.com/zortos293/Lichii/releases/download/build-596/lichii-linux-aarch64.AppImage",
-        "sha256": "4a905175471ff56e9aacb70f72a487d3cd4594b17b608215ea333c5e3e42953c"
+        "url": "https://github.com/zortos293/Lichii/releases/download/build-650/lichii-linux-aarch64.AppImage",
+        "sha256": "287adc1a2e7b594cb74103a9093789a7be91f2e1858dc506c930282da2f9e67d"
       }
     }
   },
@@ -358,7 +358,7 @@
     }
   },
   "zettlr": {
-    "version": "4.11.0",
+    "version": "4.11.1",
     "kind": "deb",
     "architectures": [
       "amd64"
@@ -367,8 +367,8 @@
     "deb_name": "zettlr",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/Zettlr/Zettlr/releases/download/v4.11.0/Zettlr-4.11.0-amd64.deb",
-        "sha256": "52ade1012e395d7401ac8207f7a58244d8bed4ff2ed3fae2a370e0e9ce068cac"
+        "url": "https://github.com/Zettlr/Zettlr/releases/download/v4.11.1/Zettlr-4.11.1-amd64.deb",
+        "sha256": "652744bc70b53436c80b538531a7d42daafb2c6107b2f526ea4dd56d26267789"
       }
     },
     "track": {
