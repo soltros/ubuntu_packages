@@ -25,7 +25,7 @@
     }
   },
   "chatgpt": {
-    "version": "26.1209.41427",
+    "version": "26.1212.32238",
     "kind": "deb",
     "architectures": [
       "amd64",
@@ -34,12 +34,12 @@
     "description": "Chatgpt",
     "downloads": {
       "amd64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1209.41427_amd64.deb",
-        "sha256": "f5b16493f6d9e5c5553ef8896b33df0e26f8101162660b7598280be5c9f82950"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1212.32238_amd64.deb",
+        "sha256": "890df54dcb3858906bd39d70e15df2af31b75ec0f0d913cedc350cb4f4f8d3eb"
       },
       "arm64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1209.41427_arm64.deb",
-        "sha256": "5ec94c33be766d11005ff7b7928a9a947c08acc72c47bb7fff08c73b79c39b9b"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1212.32238_arm64.deb",
+        "sha256": "9c2ed2547cebfc408b5e4e1ecf57e6334117111a26ad8db62564148b0c8c86f2"
       }
     },
     "track": {
@@ -378,7 +378,7 @@
     }
   },
   "discord": {
-    "version": "1.0.174",
+    "version": "1.0.175",
     "kind": "deb",
     "architectures": [
       "amd64"
@@ -387,8 +387,8 @@
     "deb_name": "discord",
     "downloads": {
       "amd64": {
-        "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.174/Discord.deb",
-        "sha256": "be1690ce059aad06d765b3bbef77d45697e028a99cb0f77fbffce431cb129e90"
+        "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.175/Discord.deb",
+        "sha256": "7c9215f74ac08f015a206b467b28b9f34fc41900746806a3638ab2ace51d58e1"
       }
     },
     "track": {
@@ -417,7 +417,7 @@
     "upstream_version": "0.52.1.1"
   },
   "silo": {
-    "version": "1.2.2",
+    "version": "1.4.0",
     "kind": "archive",
     "architectures": [
       "amd64"
@@ -425,8 +425,8 @@
     "description": "Silo browser picker with browser profile support",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/no-faff/Silo/releases/download/v1.2.2/silo-1.2.2-linux-x86_64.tar.gz",
-        "sha256": "0fd3bd56e8a2399fc4b0e8903c513db7e4969ba10ffe095327fee7715aa7ab22"
+        "url": "https://github.com/no-faff/Silo/releases/download/v1.4.0/silo-1.4.0-linux-x86_64.tar.gz",
+        "sha256": "107410abb714c68437394f9d8925dc2abba639579a3e41611fa7d49e8bde0877"
       }
     },
     "strip": 1,
