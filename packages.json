@@ -25,7 +25,7 @@
     }
   },
   "chatgpt": {
-    "version": "26.1212.32238",
+    "version": "26.1212.41730",
     "kind": "deb",
     "architectures": [
       "amd64",
@@ -34,12 +34,12 @@
     "description": "Chatgpt",
     "downloads": {
       "amd64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1212.32238_amd64.deb",
-        "sha256": "890df54dcb3858906bd39d70e15df2af31b75ec0f0d913cedc350cb4f4f8d3eb"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1212.41730_amd64.deb",
+        "sha256": "417c8c73ed2f2e462c9969d7dceb11491944598212ab4fb02e05bbf0b9a26630"
       },
       "arm64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1212.32238_arm64.deb",
-        "sha256": "9c2ed2547cebfc408b5e4e1ecf57e6334117111a26ad8db62564148b0c8c86f2"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1212.41730_arm64.deb",
+        "sha256": "23723f879a7646e9fd2729fd54ad5fe382f60d1d24e24c2ac5d2477609da48f5"
       }
     },
     "track": {
@@ -47,7 +47,7 @@
     }
   },
   "codex": {
-    "version": "0.177.4",
+    "version": "0.178.0",
     "kind": "archive",
     "architectures": [
       "amd64",
@@ -56,12 +56,12 @@
     "description": "Codex",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-x86_64-unknown-linux-musl.tar.gz",
-        "sha256": "5723c51c71532ed4b14f842a1378b1662ec893164613f639aa61a6bdb13248e9"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.178.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "493626d618ba486c9322d273f475d28ab55d45301c4827f148b702a39377a84d"
       },
       "arm64": {
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-unknown-linux-musl.tar.gz",
-        "sha256": "708fa553af00bb0ced3695b4d461517a27274aa95bb0d4431061e71f962c0f94"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.178.0/codex-package-aarch64-unknown-linux-musl.tar.gz",
+        "sha256": "bff839b7a3e92e73b3258f3edf5c518ce2c14d25541430f1e74f8bbb2fcaeb5c"
       }
     },
     "entry": "bin/codex",
@@ -299,7 +299,7 @@
     }
   },
   "xemu": {
-    "version": "0.8.140",
+    "version": "0.8.141",
     "kind": "xemu",
     "architectures": [
       "amd64",
@@ -307,7 +307,7 @@
     ],
     "description": "Native original Xbox emulator",
     "repo": "xemu-project/xemu",
-    "rev": "04ff7fb4a750496e311498550bfb8ce5f54b7534",
+    "rev": "9896f073e739a46102d8f4b97c7eaa3bac54c1aa",
     "revision": "2soltros1",
     "track": {
       "kind": "release",
