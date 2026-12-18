@@ -25,7 +25,7 @@
     }
   },
   "chatgpt": {
-    "version": "26.1212.42035",
+    "version": "26.1215.22330",
     "kind": "deb",
     "architectures": [
       "amd64",
@@ -34,12 +34,12 @@
     "description": "Chatgpt",
     "downloads": {
       "amd64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1212.42035_amd64.deb",
-        "sha256": "fd244a5d0ca4da1b451b78ef310871e44960d15e5c05b4ba12a6adfc081c964f"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1215.22330_amd64.deb",
+        "sha256": "68c9d606cca4a5e961b46f9014e2675012b8fa13d73d15761d7184db125e149a"
       },
       "arm64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1212.42035_arm64.deb",
-        "sha256": "8bc0ba9be59676b2393be3ab9261e293a1af63976dbaca3a4d00d9a930133ba1"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1215.22330_arm64.deb",
+        "sha256": "2a214c4eb49e84d458c2db84827d355b1a5b2912698d321f298288c4de5e3a35"
       }
     },
     "track": {
@@ -47,7 +47,7 @@
     }
   },
   "codex": {
-    "version": "0.178.0",
+    "version": "0.179.0",
     "kind": "archive",
     "architectures": [
       "amd64",
@@ -56,12 +56,12 @@
     "description": "Codex",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.178.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
-        "sha256": "493626d618ba486c9322d273f475d28ab55d45301c4827f148b702a39377a84d"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "415bdd1152999b6d54c36986fb8f0b6fcf0ed6dfd1fdeab6f3137273cf1eb3cf"
       },
       "arm64": {
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.178.0/codex-package-aarch64-unknown-linux-musl.tar.gz",
-        "sha256": "bff839b7a3e92e73b3258f3edf5c518ce2c14d25541430f1e74f8bbb2fcaeb5c"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-aarch64-unknown-linux-musl.tar.gz",
+        "sha256": "2e03124a73bd05e332fca1d82beccdcdc05890ec3629fba919aa4044bec7d179"
       }
     },
     "entry": "bin/codex",
@@ -317,7 +317,7 @@
     "build_depends": "debhelper, cmake, git, python3, python3-pip, python3-tomli, python3-yaml, python3-venv, meson, ninja-build, pkg-config, libepoxy-dev, libpixman-1-dev, libsdl2-dev, libsamplerate0-dev, zlib1g-dev, libssl-dev, libpcap-dev, libslirp-dev, libvulkan-dev, libusb-1.0-0-dev, libcurl4-gnutls-dev, libpipewire-0.3-dev, clang-21, lld-21, llvm-21"
   },
   "fresh": {
-    "version": "0.5.11-1",
+    "version": "0.5.13-1",
     "kind": "deb",
     "architectures": [
       "amd64"
@@ -326,8 +326,8 @@
     "deb_name": "fresh-editor",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/sinelaw/fresh/releases/download/v0.5.11/fresh-editor_0.5.11-1_amd64.deb",
-        "sha256": "4af6810342e7953c915801fd0a08ca33076da3a2c8779a799ef20b81ced1f181"
+        "url": "https://github.com/sinelaw/fresh/releases/download/v0.5.13/fresh-editor_0.5.13-1_amd64.deb",
+        "sha256": "836b6b1d57f034d87953586a7abddb663ccaa3e08acf10da6c4695fb5776391f"
       }
     },
     "track": {
