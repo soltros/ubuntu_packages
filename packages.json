@@ -1,6 +1,6 @@
 {
   "brave": {
-    "version": "1.101.66",
+    "version": "1.101.67",
     "kind": "deb",
     "architectures": [
       "amd64",
@@ -9,12 +9,12 @@
     "description": "Brave",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/brave/brave-browser/releases/download/v1.101.66/brave-browser_1.101.66_amd64.deb",
-        "sha256": "3b0c6aceb730f6dc9345a5b26d13fb68759dc687ca42dda3af52fe27f7675b04"
+        "url": "https://github.com/brave/brave-browser/releases/download/v1.101.67/brave-browser_1.101.67_amd64.deb",
+        "sha256": "2c065f91a147dd2aedda38e45e29d485a11bbf1f50f41e64407b4f4075496a36"
       },
       "arm64": {
-        "url": "https://github.com/brave/brave-browser/releases/download/v1.101.66/brave-browser_1.101.66_arm64.deb",
-        "sha256": "1982b18ddc54106c9056ab08d484741f9352534fbd91672a839f6abf48fbf0a0"
+        "url": "https://github.com/brave/brave-browser/releases/download/v1.101.67/brave-browser_1.101.67_arm64.deb",
+        "sha256": "94f0a2a506d95a03d7111710a1f682c4e09ce638bb62585868e98e7ec04046b2"
       }
     },
     "deb_name": "brave-browser",
@@ -25,7 +25,7 @@
     }
   },
   "chatgpt": {
-    "version": "26.1215.22330",
+    "version": "26.1215.41732",
     "kind": "deb",
     "architectures": [
       "amd64",
@@ -34,12 +34,12 @@
     "description": "Chatgpt",
     "downloads": {
       "amd64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1215.22330_amd64.deb",
-        "sha256": "68c9d606cca4a5e961b46f9014e2675012b8fa13d73d15761d7184db125e149a"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1215.41732_amd64.deb",
+        "sha256": "35f490c7ccc48228f34078d1f226149cd768b306c2015d8e0538b11101041ba1"
       },
       "arm64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1215.22330_arm64.deb",
-        "sha256": "2a214c4eb49e84d458c2db84827d355b1a5b2912698d321f298288c4de5e3a35"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1215.41732_arm64.deb",
+        "sha256": "aba6d3a47e8504842e1a7ffa415648bc511c50ae81ec0b784f1fbec8d42a1c93"
       }
     },
     "track": {
@@ -378,7 +378,7 @@
     }
   },
   "discord": {
-    "version": "1.0.175",
+    "version": "1.0.176",
     "kind": "deb",
     "architectures": [
       "amd64"
@@ -387,8 +387,8 @@
     "deb_name": "discord",
     "downloads": {
       "amd64": {
-        "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.175/Discord.deb",
-        "sha256": "7c9215f74ac08f015a206b467b28b9f34fc41900746806a3638ab2ace51d58e1"
+        "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.176/Discord.deb",
+        "sha256": "732a5141ef8f2f05aeff5e9809c4ddfd6b4ca9b137bcb92369ac86247e6fce42"
       }
     },
     "track": {
@@ -417,7 +417,7 @@
     "upstream_version": "0.52.1.1"
   },
   "silo": {
-    "version": "1.4.0",
+    "version": "1.4.1",
     "kind": "archive",
     "architectures": [
       "amd64"
@@ -425,8 +425,8 @@
     "description": "Silo browser picker with browser profile support",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/no-faff/Silo/releases/download/v1.4.0/silo-1.4.0-linux-x86_64.tar.gz",
-        "sha256": "107410abb714c68437394f9d8925dc2abba639579a3e41611fa7d49e8bde0877"
+        "url": "https://github.com/no-faff/Silo/releases/download/v1.4.1/silo-1.4.1-linux-x86_64.tar.gz",
+        "sha256": "97b6044f395c67d405e2baa1d3f6239daa44749cb11d6bd0874be67a06674e90"
       }
     },
     "strip": 1,
