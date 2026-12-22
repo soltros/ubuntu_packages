@@ -1,6 +1,6 @@
 {
   "brave": {
-    "version": "1.101.67",
+    "version": "1.101.68",
     "kind": "deb",
     "architectures": [
       "amd64",
@@ -9,12 +9,12 @@
     "description": "Brave",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/brave/brave-browser/releases/download/v1.101.67/brave-browser_1.101.67_amd64.deb",
-        "sha256": "2c065f91a147dd2aedda38e45e29d485a11bbf1f50f41e64407b4f4075496a36"
+        "url": "https://github.com/brave/brave-browser/releases/download/v1.101.68/brave-browser_1.101.68_amd64.deb",
+        "sha256": "b42cd44a50005c4bae9779ce6376051336722da3de0672fb5260d9c472a0cb25"
       },
       "arm64": {
-        "url": "https://github.com/brave/brave-browser/releases/download/v1.101.67/brave-browser_1.101.67_arm64.deb",
-        "sha256": "94f0a2a506d95a03d7111710a1f682c4e09ce638bb62585868e98e7ec04046b2"
+        "url": "https://github.com/brave/brave-browser/releases/download/v1.101.68/brave-browser_1.101.68_arm64.deb",
+        "sha256": "6ee8ecf95bfbe9f7a781275bb17a7a5c781d9f07268bac320a1aa6f6a640d851"
       }
     },
     "deb_name": "brave-browser",
@@ -25,7 +25,7 @@
     }
   },
   "chatgpt": {
-    "version": "26.1215.61830",
+    "version": "26.1218.42203",
     "kind": "deb",
     "architectures": [
       "amd64",
@@ -34,12 +34,12 @@
     "description": "Chatgpt",
     "downloads": {
       "amd64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1215.61830_amd64.deb",
-        "sha256": "0edff850da88f41c8d493f2dd75d4db0c87f967cb7a2a2c52f1b575ff1ecfafc"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.42203_amd64.deb",
+        "sha256": "d4dfb21d0a68b8b14f6d31dbe56fdfefc32855fa30a47817bd35ba6b9a530c4b"
       },
       "arm64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1215.61830_arm64.deb",
-        "sha256": "3c188d1671d4f4624c256d310526eca1a595fcf5362082f455a4079794e9d13e"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.42203_arm64.deb",
+        "sha256": "1dca18fa104bcdf1c2df1581acb7a0d42908d565d418b394ccf5db428742c6a0"
       }
     },
     "track": {
