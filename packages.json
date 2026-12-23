@@ -25,7 +25,7 @@
     }
   },
   "chatgpt": {
-    "version": "26.1218.42203",
+    "version": "26.1218.51550",
     "kind": "deb",
     "architectures": [
       "amd64",
@@ -34,12 +34,12 @@
     "description": "Chatgpt",
     "downloads": {
       "amd64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.42203_amd64.deb",
-        "sha256": "d4dfb21d0a68b8b14f6d31dbe56fdfefc32855fa30a47817bd35ba6b9a530c4b"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.51550_amd64.deb",
+        "sha256": "cb236399f84e7c71f5507bf3c5f1bebed5e1d23e69c941ffd336899a00444201"
       },
       "arm64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.42203_arm64.deb",
-        "sha256": "1dca18fa104bcdf1c2df1581acb7a0d42908d565d418b394ccf5db428742c6a0"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.51550_arm64.deb",
+        "sha256": "b5eeb77a556ae83bc573e1a1c756df1e4a126e8d1e34ab9777688a5e2eebec26"
       }
     },
     "track": {
@@ -47,7 +47,7 @@
     }
   },
   "codex": {
-    "version": "0.179.0",
+    "version": "0.180.0",
     "kind": "archive",
     "architectures": [
       "amd64",
@@ -56,12 +56,12 @@
     "description": "Codex",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
-        "sha256": "415bdd1152999b6d54c36986fb8f0b6fcf0ed6dfd1fdeab6f3137273cf1eb3cf"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "2cb8bcc392ab7d5a18e767bbd7350fbd88d499ada25d6ba7baaf33dc10b70cb2"
       },
       "arm64": {
-        "url": "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-aarch64-unknown-linux-musl.tar.gz",
-        "sha256": "2e03124a73bd05e332fca1d82beccdcdc05890ec3629fba919aa4044bec7d179"
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-package-aarch64-unknown-linux-musl.tar.gz",
+        "sha256": "bb96fb69894e0047233cb116a231cb14048c48245dd3a78cc4133925e5c580d8"
       }
     },
     "entry": "bin/codex",
@@ -378,7 +378,7 @@
     }
   },
   "discord": {
-    "version": "1.0.176",
+    "version": "1.0.177",
     "kind": "deb",
     "architectures": [
       "amd64"
@@ -387,8 +387,8 @@
     "deb_name": "discord",
     "downloads": {
       "amd64": {
-        "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.176/Discord.deb",
-        "sha256": "732a5141ef8f2f05aeff5e9809c4ddfd6b4ca9b137bcb92369ac86247e6fce42"
+        "url": "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/1.0.177/Discord.deb",
+        "sha256": "fa63dab2d34a6c45060930816adb97d32d224f6d02c0e3900231fa6352b60e71"
       }
     },
     "track": {
