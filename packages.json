@@ -73,7 +73,7 @@
     }
   },
   "lichii": {
-    "version": "731",
+    "version": "753",
     "architectures": [
       "amd64",
       "arm64"
@@ -89,12 +89,12 @@
     "build_depends": "squashfs-tools, libfontconfig1, libharfbuzz0b, libfribidi0, libegl1, libopengl0, libusb-1.0-0",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/zortos293/Lichii/releases/download/build-731/lichii-linux-x86_64.AppImage",
-        "sha256": "635871eb25a4541b6816df9260545be5ecb0959d5a53e074a9578b33d126208b"
+        "url": "https://github.com/zortos293/Lichii/releases/download/build-753/lichii-linux-x86_64.AppImage",
+        "sha256": "d2b7865915c9eb42c64a6b5cd0eda6f8c9f635fbbb08bb780371d148472e521f"
       },
       "arm64": {
-        "url": "https://github.com/zortos293/Lichii/releases/download/build-731/lichii-linux-aarch64.AppImage",
-        "sha256": "c12572cbe4893fe9babc2750d5aec6b31ec833853fa9c0b2907aa51203ef712b"
+        "url": "https://github.com/zortos293/Lichii/releases/download/build-753/lichii-linux-aarch64.AppImage",
+        "sha256": "5a072f00249f2315962c3d8f6c8a0831f9b791b076b4d1f4c52cb1521b18f97e"
       }
     }
   },
@@ -203,14 +203,14 @@
     "recommends": "tailscale"
   },
   "quick-settings-tray": {
-    "version": "1",
+    "version": "1+git20261224055802.e7531c6",
     "kind": "extension",
     "architectures": [
       "amd64"
     ],
     "description": "Quick Settings Tray",
     "repo": "soltros/quick-settings-tray",
-    "rev": "42992bb4d665469961295419aba769cc3b100981",
+    "rev": "e7531c6a3549e85296905ad9043ab01e5c9b759f",
     "track": {
       "kind": "commit",
       "repo": "soltros/quick-settings-tray",
