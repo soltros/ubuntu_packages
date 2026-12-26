@@ -1,6 +1,6 @@
 # XEMU (Optimizations)
 
-`xemu-perf` is a native Ubuntu 26.10 amd64 package installed beside stable `xemu`.
+`xemu-perf` is a native Ubuntu 24.04, 26.04 and 26.10 amd64 package installed beside stable `xemu`.
 Its application-menu name is **XEMU (Optimizations)**. After the independent build
 and signed repository publication succeed:
 
@@ -52,11 +52,11 @@ A shader-cache improvement does not fix every source of FPS drops or audio glitc
 
 ## Build and publish
 
-`Build optimized xemu` compiles only this package in an Ubuntu 26.10 container,
+`Build optimized xemu` compiles only this package in a separate container for each configured Ubuntu suite,
 checks the DEB, verifies native ELF payload and APT dependency resolution, then
-uploads `debs-stonking-xemu-perf`. `Publish signed APT repository` accepts that
+uploads `debs-<suite>-xemu-perf`. `Publish signed APT repository` accepts that
 workflow's successful main-branch artifacts, overlays only `xemu-perf`, and signs
-the existing `apt-stonking` index. Both publication paths share `apt-publish`
+the corresponding `apt-<suite>` index. Noble builds use the signed LLVM 21 build-time archive. Both publication paths share `apt-publish`
 concurrency. Full matrix publication preserves independently built `xemu-perf`;
 experimental publication preserves the other packages and refuses downgrades.
 

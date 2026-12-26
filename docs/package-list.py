@@ -18,12 +18,14 @@ def catalogue(root=ROOT):
     packages = json.loads((root/'packages.json').read_text())
     suites = json.loads((root/'scripts/suites.json').read_text())
     lines = [f'**{len(packages)} standard definitions in [packages.json](packages.json), plus the independently built `xemu-perf` definition.**', '',
-             'Targets: '+', '.join(f'Ubuntu/Kubuntu {version} (`{suite}`)' for suite,version in suites.items())+'. Each release must pass its own CI checks before publication.', '',
+             'Targets: '+', '.join(f'Ubuntu/Kubuntu {version} (`{suite}`)' for suite,version in sorted(suites.items(), key=lambda item: item[1]))+'. Each release must pass its own CI checks before publication.', '',
              '| Install name | Description | Pinned version | Architectures | Packaging | Update tracking | Definition |',
              '|---|---|---|---|---|---|---|']
     for name,p in sorted(packages.items(),key=lambda item:item[1].get('deb_name',item[0])):
         method = METHODS[p['kind']]
         if p.get('repackage') or name == 'brave': method += '; adapted for existing package identity/repository'
+        if p.get('supported_suites'):
+            method += '; '+', '.join(p['supported_suites'])+' only'
         tracking = p.get('track')
         update = ('Upstream '+tracking['kind']+'; daily assigned issue') if tracking else 'Locally maintained source'
         values = [f"`{p.get('deb_name',name)}`",p['description'],p['version'],', '.join(p['architectures']),method,update,'[packages.json](packages.json)']

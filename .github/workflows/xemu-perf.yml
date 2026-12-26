@@ -2,9 +2,9 @@ name: Build optimized xemu
 on:
   push:
     branches: [main]
-    paths: ['experiments/xemu/**', '.github/workflows/xemu-perf.yml']
+    paths: ['experiments/xemu/**', 'scripts/suites.json', 'scripts/setup-xemu-toolchain.sh', '.github/workflows/xemu-perf.yml']
   pull_request:
-    paths: ['experiments/xemu/**', '.github/workflows/xemu-perf.yml']
+    paths: ['experiments/xemu/**', 'scripts/suites.json', 'scripts/setup-xemu-toolchain.sh', '.github/workflows/xemu-perf.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,14 +12,27 @@ concurrency:
   group: xemu-perf-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  targets:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: matrix
+        run: |
+          python3 - <<'PYTHON'
+          import json, os
+          suites=json.load(open('scripts/suites.json'))
+          matrix={'include':[{'ubuntu': ubuntu, 'suite': suite} for suite, ubuntu in suites.items()]}
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write('matrix='+json.dumps(matrix)+'\n')
+          PYTHON
   build:
+    needs: targets
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - {ubuntu: '26.04', suite: resolute}
-          - {ubuntu: '26.10', suite: stonking}
+      matrix: ${{ fromJSON(needs.targets.outputs.matrix) }}
     container: ubuntu:${{ matrix.ubuntu }}
     env:
       SUITE: ${{ matrix.suite }}
@@ -32,6 +45,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Test optimized package and repository merging
         run: python3 -m unittest discover -s experiments/xemu/tests -v
+      - name: Prepare XEMU compiler on Noble
+        if: matrix.suite == 'noble'
+        run: bash scripts/setup-xemu-toolchain.sh
       - name: Install xemu build dependencies
         run: |
           python3 - <<'PY'

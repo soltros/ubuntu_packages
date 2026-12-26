@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def select(current, previous=None, paths=None, event='workflow_dispatch'):
     if event != 'push' or previous is None:
         return list(current)
+    if 'scripts/suites.json' in (paths or []):
+        return list(current)
     changed = [name for name in current if current[name] != previous.get(name)]
     if changed:
         return changed
@@ -30,7 +32,8 @@ if __name__ == '__main__':
         paths = subprocess.check_output(['git', 'diff', '--name-only', before, 'HEAD'], cwd=ROOT, text=True).splitlines()
     names = select(current, previous, paths, os.environ.get('EVENT', 'workflow_dispatch'))
     suites = json.loads((ROOT/'scripts/suites.json').read_text())
-    entries = [{'package': name, 'ubuntu': ubuntu, 'suite': suite} for name in names for suite, ubuntu in suites.items()]
+    entries = [{'package': name, 'ubuntu': ubuntu, 'suite': suite} for name in names for suite, ubuntu in suites.items()
+               if suite in current[name].get('supported_suites', suites)]
     if os.environ.get('PENDING_ONLY') == 'true':
         spec = importlib.util.spec_from_file_location('publication', ROOT/'scripts/check-publication.py')
         publication = importlib.util.module_from_spec(spec)

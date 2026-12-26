@@ -209,6 +209,10 @@
       "amd64"
     ],
     "description": "Quick Settings Tray",
+    "supported_suites": [
+      "resolute",
+      "stonking"
+    ],
     "repo": "soltros/quick-settings-tray",
     "rev": "e7531c6a3549e85296905ad9043ab01e5c9b759f",
     "track": {

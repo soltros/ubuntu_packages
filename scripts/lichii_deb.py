@@ -75,7 +75,7 @@ def package(arch, suite, output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--arch', default='amd64')
-    parser.add_argument('--suite', default='stonking')
+    parser.add_argument('--suite', choices=build.SUITES, default='stonking')
     parser.add_argument('--output', type=Path, default=Path('dist'))
     args = parser.parse_args()
     package(args.arch, args.suite, args.output)

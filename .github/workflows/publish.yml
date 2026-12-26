@@ -41,7 +41,7 @@ jobs:
         id: pending
         run: python3 scripts/check-publication.py
       - name: Require repository signing configuration
-        if: github.event_name != 'schedule' || steps.pending.outputs.ready != 'true' || github.event.schedule == '42 9 * * 0'
+        if: github.event_name != 'schedule' || steps.pending.outputs.ready != 'true' || steps.pending.outputs.optimized_ready != 'true' || github.event.schedule == '42 9 * * 0'
         env:
           SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
           KEY_ID: ${{ vars.APT_SIGNING_KEY_ID }}
@@ -54,7 +54,7 @@ jobs:
           echo "GNUPGHOME=$RUNNER_TEMP/gnupg" >> "$GITHUB_ENV"
           printf '%s\n' "$SIGNING_KEY" | gpg --homedir "$RUNNER_TEMP/gnupg" --batch --import
       - name: Assemble packages and sign indexes
-        if: github.event_name != 'schedule' || steps.pending.outputs.ready != 'true' || github.event.schedule == '42 9 * * 0'
+        if: github.event_name != 'schedule' || steps.pending.outputs.ready != 'true' || steps.pending.outputs.optimized_ready != 'true' || github.event.schedule == '42 9 * * 0'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -73,7 +73,7 @@ jobs:
           assert r['path'] in ['.github/workflows/build.yml','.github/workflows/xemu-perf.yml']
           PY
           fi
-          for suite in resolute stonking; do
+          for suite in $(python3 -c 'import json; print(" ".join(json.load(open("scripts/suites.json"))))'); do
             mkdir -p "repo-$suite"
             # A refresh reuses the last successful published snapshot; failed builds
             # never replace working packages or publish only half a migration.
@@ -97,11 +97,11 @@ jobs:
             # The pruner verifies remote Packages/InRelease and required assets first.
             python3 scripts/prune-release-assets.py "repo-$suite" --repo "$REPO" --suite "$suite"
           done
-      - name: Verify both remote package indexes
+      - name: Verify all remote package indexes
         id: published
         run: python3 scripts/check-publication.py
       - name: Flag packages still awaiting publication
-        if: steps.published.outputs.ready != 'true'
+        if: steps.published.outputs.ready != 'true' || steps.published.outputs.optimized_ready != 'true'
         run: exit 1
       - name: Remove imported private signing key
         if: always()

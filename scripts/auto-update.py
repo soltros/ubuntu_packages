@@ -53,10 +53,16 @@ def hash_download(url, deb_name=None, version=None, arch=None):
         return sha.hexdigest()
 
 
-def assets_for(track, latest, tag_override=None):
+def assets_for(track, latest, tag_override=None, release_id=None):
     tag = tag_override or track.get('prefix', '') + latest
-    release = get_json('https://api.github.com/repos/' + track['repo']
-                       + '/releases/tags/' + urllib.parse.quote(tag, safe=''))
+    base = 'https://api.github.com/repos/' + track['repo'] + '/releases/'
+    if release_id is not None:
+        if type(release_id) is not int or release_id <= 0:
+            raise ValueError('Invalid release ID')
+        # Release IDs avoid ambiguous URL routing when a Git tag contains '/'.
+        release = get_json(base + str(release_id))
+    else:
+        release = get_json(base + 'tags/' + urllib.parse.quote(tag, safe=''))
     if release['tag_name'] != tag or release.get('draft'):
         raise ValueError('Release tag mismatch')
     if release.get('prerelease') and track['kind'] != 'prerelease':
@@ -103,15 +109,26 @@ def update_one(name, p, row):
         urls = {'amd64': url}
     else:
         tag_override = None
+        release_id = None
         if kind == 'release_asset':
             source = row.get('url', '')
             prefix = 'https://github.com/' + track['repo'] + '/releases/download/'
             if not source.startswith(prefix):
                 raise ValueError('Missing trusted release asset link')
-            tag_override = urllib.parse.unquote(source[len(prefix):].split('/', 1)[0])
+            # The asset filename is the final component; the tag can contain
+            # slashes (e.g. browserclaw/v0.54.0.7), escaped or unescaped.
+            rest = source[len(prefix):]
+            if '/' not in rest:
+                raise ValueError('Missing release tag or filename')
+            tag_override = urllib.parse.unquote(rest.rsplit('/', 1)[0])
+            if not tag_override or not tag_override.startswith(track.get('tag_prefix', '')):
+                raise ValueError('Unexpected release tag')
+            if row.get('release_tag', tag_override) != tag_override:
+                raise ValueError('Release tag does not match scanned asset URL')
+            release_id = row.get('release_id')
         # Waterfox distributes Linux tarballs on its CDN, not GitHub release assets.
         if name != 'waterfox':
-            assets = assets_for(track, latest, tag_override)
+            assets = assets_for(track, latest, tag_override, release_id)
         urls = {}
         for arch, old in p['downloads'].items():
             previous = old['url']
@@ -134,6 +151,8 @@ def update_one(name, p, row):
             prefix = 'https://github.com/' + track['repo'] + '/releases/download/'
             if not new.startswith(prefix):
                 raise ValueError('Unexpected release asset host')
+            if kind == 'release_asset' and arch == 'amd64' and new != row['url']:
+                raise ValueError('Release asset changed since scan')
             urls[arch] = new
     if set(urls) != set(p['architectures']):
         raise ValueError('Missing architecture download')

@@ -12,6 +12,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 REPO = os.environ.get('REPO', 'soltros/ubuntu_packages')
+SUITES = json.loads((ROOT / 'scripts/suites.json').read_text())
 
 
 def load(name, path):
@@ -62,9 +63,10 @@ def prune_obsolete(directory):
 
 
 def recover(directory, suite='stonking'):
-    ubuntu = {'resolute':'26.04','stonking':'26.10'}[suite]
+    ubuntu = SUITES[suite]
     prune_obsolete(directory)
-    recipes = json.loads((ROOT / 'packages.json').read_text())
+    recipes = {name: recipe for name, recipe in json.loads((ROOT / 'packages.json').read_text()).items()
+               if suite in recipe.get('supported_suites', SUITES)}
     expected = publication.expected(recipes,suite)
     current = {name: version for path in directory.glob('*.deb') for name, arch, version in [merge.fields(path)] if arch in ['amd64', 'all'] and version == expected.get(name)}
     needed = {name for name in recipes if current.get(recipes[name].get('deb_name', name)) != expected[recipes[name].get('deb_name', name)]}
@@ -94,7 +96,7 @@ def recover(directory, suite='stonking'):
             needed.remove(name)
     # Optimized xemu is independent of the stable recipe manifest.
     pin = json.loads((ROOT / 'experiments/xemu/package.json').read_text())
-    version = pin['version'].split('~')[0]+'~'+suite
+    version = publication.optimized_version(pin, suite)
     present = any(merge.fields(p) == ('xemu-perf', 'amd64', version) for p in directory.glob('*.deb'))
     if not present:
         for run in api('actions/workflows/xemu-perf.yml/runs?branch=main&per_page=8')['workflow_runs']:
@@ -122,6 +124,6 @@ def recover(directory, suite='stonking'):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
-    parser.add_argument('--suite',default='stonking',choices=['resolute','stonking'])
+    parser.add_argument('--suite',default='stonking',choices=SUITES)
     args=parser.parse_args()
     recover(args.directory,args.suite)
