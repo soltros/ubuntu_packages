@@ -68,7 +68,7 @@ The update scan runs daily and when tracking configuration changes, and maintain
 
 ## Supported targets
 
-The package targets are **Ubuntu/Kubuntu 24.04 LTS (noble), 26.04 (resolute) and 26.10 (stonking), amd64**. CI builds and validates each target in its own container. Kubuntu uses the same Ubuntu package archive. Individual packages are published only after their target-specific build and dependency checks pass; Noble uses its own artifacts, not DEBs copied from newer Ubuntu releases. Quick Settings Tray currently supports GNOME Shell 50/51 only, so it is excluded from the Noble (GNOME 46) build and publication checks until a compatible version exists. Stable and optimized XEMU need LLVM 21, so their Noble build containers use the signed, version-specific LLVM archive (see `scripts/setup-xemu-toolchain.sh`); end users do not need to add that build-time archive.
+The package targets are **Ubuntu/Kubuntu 24.04 LTS (noble), 26.04 (resolute) and 26.10 (stonking), amd64**. CI builds and validates each target in its own container. Kubuntu uses the same Ubuntu package archive. Ubuntu-based elementary OS installations use the matching Ubuntu suite (for an Ubuntu 24.04 base, `noble`). Individual packages are published only after their target-specific build and dependency checks pass; Noble uses its own artifacts, not DEBs copied from newer Ubuntu releases. Quick Settings Tray currently supports GNOME Shell 50/51 only, so it is excluded from the Noble (GNOME 46) build and publication checks until a compatible version exists. Stable and optimized XEMU need LLVM 21, so their Noble build containers use the signed, version-specific LLVM archive (see `scripts/setup-xemu-toolchain.sh`); end users do not need to add that build-time archive.
 
 Pinned arm64 downloads are retained for Brave, ChatGPT, Codex and Waterfox. Lichii has a pinned arm64 AppImage for extraction, and xemu supports source builds on arm64. Termsmith, Pantheon Studio, and VPN Manager also have arm64 recipes. They can be built on an arm64 host, but arm64 is not yet published by the CI.
 
@@ -221,6 +221,25 @@ sudo apt update
 ```
 
 This extends the package repository; the separate desktop post-installer still targets Kubuntu 26.10.
+
+## Soltros stable Linux kernel (elementary OS configuration)
+
+The independent [stable kernel build](.github/workflows/kernel-build.yml) produces native amd64 DEBs for every suite listed in `scripts/suites.json`, including elementary OS installations based on Ubuntu Noble. It tracks the active **stable** channel from [kernel.org](https://www.kernel.org/releases.json), not mainline, release candidates, linux-next or longterm-only releases. The [daily updater](.github/workflows/kernel-update.yml) advances the upstream pin and retries missing builds automatically; the existing signed APT publisher accepts only complete, validated bundles from trusted main-branch builds.
+
+After the matching signed APT repository has published the kernel, install the tracking metapackage:
+
+```bash
+sudo apt update
+sudo apt install linux-soltros-stable
+```
+
+This installs the versioned kernel image (including modules) and matching headers. Future `sudo apt upgrade` operations install subsequent stable releases through the metapackage. Reboot when convenient and check `uname -r` (for example, `7.3.11-soltros-noble`). The release repositories retain the current and previous complete Soltros kernel generations. Keep your installed elementary OS/Ubuntu stock kernel as a recovery option, and keep your distro's firmware packages current.
+
+**Secure Boot:** APT signatures authenticate the DEBs, not the kernel image's UEFI boot signature. This is a custom, upstream kernel, not a Canonical-signed Ubuntu kernel; it is not guaranteed to boot under Secure Boot without manually signing the image and enrolling your own appropriate key. The workflow does not change Secure Boot, bootloader settings, or remove the distro's kernel. DKMS and other out-of-tree modules may need adaptation for a newer upstream kernel. Be sure you can boot the stock kernel before trying the custom one.
+
+Each build begins with the [exact supplied elementary OS amd64 configuration](kernel/elementary-amd64.config) (SHA-256 pinned in `kernel/recipe.json`) and runs Kconfig's `olddefconfig` against the new kernel. Upstream may add/remove symbols. Necessary build-specific differences are an isolated Soltros suite suffix, clearing Canonical-only certificate paths, Kbuild-generated module signing keys, and compressed DWARF debug information to reduce build disk use. Rust, BTF, module signing and core hardware/storage configuration are checked rather than silently disabled. The resolved config is also provided in the CI artifact and installed under `/boot`. The build downloads a kernel.org release tarball, verifies its detached OpenPGP signature against allowed kernel.org release-key fingerprints, and deliberately does not publish `linux-libc-dev`, which would replace the distro's userspace headers, or standalone debug-symbol DEBs.
+
+These kernels use **upstream Linux source**, not Canonical/elementary OS downstream security or hardware patches. Actual package availability depends on each suite's build and publication passing; this is not a claim of hardware boot testing.
 
 ## Keeping the package catalogue current
 

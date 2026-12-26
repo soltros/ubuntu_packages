@@ -1,7 +1,7 @@
 name: Report package automation failures
 on:
   workflow_run:
-    workflows: [Automatically update upstream packages, Build Ubuntu packages, Build optimized xemu, Publish signed APT repository]
+    workflows: [Automatically update upstream packages, Build Ubuntu packages, Build optimized xemu, Build stable Linux kernel, Check kernel.org stable updates, Publish signed APT repository]
     types: [completed]
 permissions:
   actions: read
