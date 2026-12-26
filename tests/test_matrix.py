@@ -24,3 +24,11 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual(matrix.select(packages, packages, ['scripts/build.py'], 'push'), list(packages))
         self.assertEqual(matrix.select(packages, packages, ['.github/workflows/publish.yml'], 'push'), [])
         self.assertEqual(matrix.select(packages, packages, [], 'workflow_dispatch'), list(packages))
+
+    def test_retirement_refreshes_indexes_without_rebuilding_unchanged_packages(self):
+        before = {'remaining': {'version': '1'}, 'retired': {'version': '1'}}
+        after = {'remaining': before['remaining']}
+        paths = ['packages.json', 'scripts/auto-update.py', 'tests/test_vendor_debs.py']
+        self.assertEqual(matrix.select(after, before, paths, 'push'), [])
+        self.assertEqual(matrix.select(after, before, paths + ['scripts/build.py'], 'push'), ['remaining'])
+        self.assertEqual(matrix.select(after, before, paths, 'pull_request'), ['remaining'])

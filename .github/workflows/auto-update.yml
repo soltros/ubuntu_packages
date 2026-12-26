@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/auto-update.yml']
+    paths: ['.github/workflows/auto-update.yml', 'scripts/auto-update.py', 'tests/test_vendor_debs.py']
 permissions:
   contents: write
   actions: write

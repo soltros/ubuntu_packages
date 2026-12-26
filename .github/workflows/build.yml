@@ -114,7 +114,8 @@ jobs:
     if: >-
       always() && !cancelled() && github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
-      needs.validate.result == 'success' && needs.validate.outputs.should_build == 'true'
+      needs.validate.result == 'success' &&
+      (needs.validate.outputs.should_build == 'true' || github.event_name == 'push')
     runs-on: ubuntu-24.04
     permissions:
       actions: write

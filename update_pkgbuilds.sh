@@ -99,7 +99,6 @@ AUR_NAME_MAP = {
     "bitwarden": "bitwarden-bin",
     "zettlr": "zettlr-bin",
     "discord": "discord-bin",
-    "browseros": "browseros-bin",
     "silo": "silo-bin",
     "hellonzb": "hellonzb-bin",
     "termsmith": "termsmith",
@@ -185,7 +184,7 @@ def update_pkgbuild_file(aur_name: str, pkg_info: dict, row: dict) -> None:
                 text,
             )
         elif "amd64" in downloads:
-            # For release_asset packages like browseros where the URL tag also changes
+            # For release_asset packages where the URL tag also changes
             if tkind == "release_asset":
                 url = downloads["amd64"]["url"]
                 # Keep PKGBUILD parameterized if possible, otherwise set exact URL

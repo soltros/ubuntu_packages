@@ -46,6 +46,11 @@ def prune_obsolete(directory):
     newest = {}
     for path in sorted(directory.glob('*.deb')):
         name, arch, version = merge.fields(path)
+        # Exclude retired Debian identities from the staging directory. The
+        # release pruner removes their assets only after verifying the new index.
+        if name == 'browserclaw':
+            path.unlink()
+            continue
         key = (name, arch)
         if key not in newest:
             newest[key] = (path, version)
@@ -64,6 +69,7 @@ def prune_obsolete(directory):
 
 def recover(directory, suite='stonking'):
     ubuntu = SUITES[suite]
+    initial = not any(directory.glob('*.deb'))
     prune_obsolete(directory)
     recipes = {name: recipe for name, recipe in json.loads((ROOT / 'packages.json').read_text()).items()
                if suite in recipe.get('supported_suites', SUITES)}
@@ -94,6 +100,8 @@ def recover(directory, suite='stonking'):
                 merge.merge(directory, folder, 'full')
             print(f"Reused validated {name} artifact from run {run['id']}", flush=True)
             needed.remove(name)
+    if initial and needed:
+        raise RuntimeError(f'Refusing incomplete first publication for {suite}: ' + ', '.join(sorted(needed)))
     # Optimized xemu is independent of the stable recipe manifest.
     pin = json.loads((ROOT / 'experiments/xemu/package.json').read_text())
     version = publication.optimized_version(pin, suite)
