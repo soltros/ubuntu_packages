@@ -16,7 +16,7 @@ INDEX = 'https://github.com/soltros/ubuntu_packages/releases/download/apt-{suite
 META = 'linux-soltros-stable'
 VERSION = re.compile(r'[0-9]+\.[0-9]+\.[0-9]+\Z')
 INPUTS = ('kernel/pin.json', 'kernel/recipe.json', 'kernel/elementary-amd64.config',
-          'kernel/policy.py', 'kernel/build.sh', '.github/workflows/kernel-build.yml', 'scripts/suites.json')
+          'kernel/desktop.config', 'kernel/policy.py', 'kernel/build.sh', '.github/workflows/kernel-build.yml', 'scripts/suites.json')
 
 
 def suites():
@@ -68,7 +68,21 @@ def recipe():
         raise ValueError('Invalid kernel packaging revision')
     if hashlib.sha256((HERE/'elementary-amd64.config').read_bytes()).hexdigest() != value['config_sha256']:
         raise ValueError('Baseline config changed: review it, update its SHA256 and increment revision')
+    if hashlib.sha256((HERE/'desktop.config').read_bytes()).hexdigest() != value['profile_sha256']:
+        raise ValueError('Desktop profile changed: review it, update its SHA256 and increment revision')
     return value
+
+
+def check_profile(config):
+    # Do not silently lose selected features to renamed symbols or dependencies.
+    settings = set(Path(config).read_text().splitlines())
+    missing = []
+    for line in (HERE/'desktop.config').read_text().splitlines():
+        if line.startswith('CONFIG_') or line.startswith('# CONFIG_'):
+            if line not in settings:
+                missing.append(line)
+    if missing:
+        raise ValueError('Kconfig did not retain: ' + ', '.join(missing))
 
 
 def identity(suite, version=None, revision=None):
@@ -80,6 +94,8 @@ def identity(suite, version=None, revision=None):
     if type(revision) is not int or revision < 1:
         raise ValueError('Invalid revision')
     release=f'{version}-soltros-{suite}'
+    if revision > 1:
+        release += f'-r{revision}'
     debversion=f'{version}-{revision}soltros1~{suite}'
     return release, debversion, (f'linux-image-{release}', f'linux-headers-{release}', META)
 
@@ -157,6 +173,8 @@ def main():
     sub.add_parser('status')
     sub.add_parser('matrix')
     info=sub.add_parser('info');info.add_argument('suite')
+    config=sub.add_parser('check-profile')
+    config.add_argument('file',type=Path)
     audit=sub.add_parser('validate');audit.add_argument('directory',type=Path);audit.add_argument('suite')
     args=parser.parse_args()
     recipe()
@@ -179,6 +197,8 @@ def main():
         release, version, names=identity(args.suite)
         print(json.dumps({'upstream':pin(),'release':release,'version':version,'packages':names,
                           'source':urls(pin())[0],'pgp':urls(pin())[1],'depends':expected_dependencies(args.suite)}))
+    elif args.action=='check-profile':
+        check_profile(args.file)
     elif args.action=='validate':
         validate_bundle(args.directory,args.suite)
         print(f'{args.suite}: kernel bundle validated')

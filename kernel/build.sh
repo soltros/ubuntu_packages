@@ -64,10 +64,11 @@ tar -xJf source.tar.xz
 rm source.tar.xz source.tar.sign
 cd "linux-$upstream"
 cp "$root/kernel/elementary-amd64.config" .config
+scripts/kconfig/merge_config.sh -m .config "$root/kernel/desktop.config"
 # Canonical's private packaging paths are absent in vanilla kernel.org tarballs.
 # Preserve module signing, but use Kbuild's generated build-local key.
 scripts/config --set-str SYSTEM_TRUSTED_KEYS '' --set-str SYSTEM_REVOCATION_KEYS '' \
-  --set-str MODULE_SIG_KEY 'certs/signing_key.pem' --set-str LOCALVERSION "-soltros-$suite" \
+  --set-str MODULE_SIG_KEY 'certs/signing_key.pem' --set-str LOCALVERSION "${release#"$upstream"}" \
   --disable LOCALVERSION_AUTO --disable DEBUG_INFO_COMPRESSED_NONE --enable DEBUG_INFO_COMPRESSED_ZLIB
 export LOCALVERSION=''
 export KBUILD_BUILD_USER=soltros KBUILD_BUILD_HOST=github-actions DEBFULLNAME=Soltros DEBEMAIL=packages@soltros.info
@@ -77,6 +78,8 @@ export DEB_BUILD_PROFILES=pkg.linux-upstream.nokerneldbg
 export DEB_BUILD_OPTIONS="parallel=$(nproc)"
 make rustavailable
 make olddefconfig
+python3 "$root/kernel/policy.py" check-profile .config
+make -s syncconfig
 test "$(make -s kernelrelease)" = "$release"
 # Fail instead of silently losing core baseline hardware, boot or toolchain options.
 for config in CONFIG_X86_64=y CONFIG_MODULES=y CONFIG_BLK_DEV_INITRD=y CONFIG_EFI_STUB=y \

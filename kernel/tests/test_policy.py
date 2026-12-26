@@ -57,9 +57,39 @@ class KernelPolicyTests(unittest.TestCase):
         self.assertIn('CONFIG_DRM_AMDGPU=m',(ROOT/'kernel/elementary-amd64.config').read_text())
         for suite in policy.suites():
             release,version,names=policy.identity(suite)
-            self.assertTrue(release.endswith('-soltros-'+suite))
+            self.assertEqual(release, f"{policy.pin()}-soltros-{suite}-r{policy.recipe()['revision']}")
             self.assertTrue(version.endswith('~'+suite))
             self.assertEqual(names,('linux-image-'+release,'linux-headers-'+release,policy.META))
+
+    def test_desktop_profile_fails_when_kconfig_drops_a_setting(self):
+        profile=ROOT/'kernel/desktop.config'
+        self.assertIn('kernel/desktop.config',policy.INPUTS)
+        policy.check_profile(profile)
+        with tempfile.TemporaryDirectory() as tmp:
+            changed=Path(tmp)/'config'
+            for line in ('CONFIG_CIFS=m', 'CONFIG_PREEMPT_LAZY=y', 'CONFIG_DRM_I915=m',
+                         'CONFIG_DRM_AMDGPU=m', '# CONFIG_LEGACY_PTYS is not set'):
+                with self.subTest(line=line):
+                    changed.write_text(profile.read_text().replace(line, ''))
+                    with self.assertRaisesRegex(ValueError,'did not retain'):
+                        policy.check_profile(changed)
+
+    def test_revision_upgrade_preserves_running_kernel_and_modules(self):
+        current=policy.identity('noble')
+        original=policy.identity('noble',revision=1)
+        self.assertEqual(original[0], policy.pin()+'-soltros-noble')
+        self.assertNotEqual(original[0], current[0])
+        subprocess.run(['dpkg','--compare-versions',current[1],'gt',original[1]],check=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            pairs=[]
+            for release,version,names in (original,current):
+                pairs.extend(deb(root,name,version) for name in names[:2])
+            stale=[deb(root,name,'5.15.1-1soltros1~noble') for name in
+                   policy.identity('noble',version='5.15.1',revision=1)[2][:2]]
+            recover.retain_two(root,'noble')
+            self.assertTrue(all(path.exists() for path in pairs))
+            self.assertFalse(any(path.exists() for path in stale))
 
     def test_complete_matching_index_required(self):
         release,version,names=policy.identity('noble')

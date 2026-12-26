@@ -233,9 +233,17 @@ sudo apt update
 sudo apt install linux-soltros-stable
 ```
 
-This installs the versioned kernel image (including modules) and matching headers. Future `sudo apt upgrade` operations install subsequent stable releases through the metapackage. Reboot when convenient and check `uname -r` (for example, `7.3.11-soltros-noble`). The release repositories retain the current and previous complete Soltros kernel generations. Keep your installed elementary OS/Ubuntu stock kernel as a recovery option, and keep your distro's firmware packages current.
+This installs the versioned kernel image (including modules) and matching headers. Future `sudo apt upgrade` operations install subsequent stable releases through the metapackage. Reboot when convenient and check `uname -r` (for example, `7.3.11-soltros-noble-r2`). The release repositories retain the current and previous complete Soltros kernel generations. Keep your installed elementary OS/Ubuntu stock kernel as a recovery option, and keep your distro's firmware packages current.
 
 **Secure Boot:** APT signatures authenticate the DEBs, not the kernel image's UEFI boot signature. This is a custom, upstream kernel, not a Canonical-signed Ubuntu kernel; it is not guaranteed to boot under Secure Boot without manually signing the image and enrolling your own appropriate key. The workflow does not change Secure Boot, bootloader settings, or remove the distro's kernel. DKMS and other out-of-tree modules may need adaptation for a newer upstream kernel. Be sure you can boot the stock kernel before trying the custom one.
+
+### Shared desktop and laptop settings
+
+The original elementary OS config stays pinned. Kbuild merges [desktop.config](kernel/desktop.config) before resolving defaults. The profile adopts selected settings from Ubuntu Noble HWE 7.0.0-56 and Ubuntu 26.10 generic 7.3.0-23. It keeps the 1000 Hz timer, AMD and Intel power management, AMDGPU, i915, Xe, CIFS, NTSYNC and controller support. The default is lazy preemption. Dynamic preemption allows a one-boot comparison with `preempt=full` without rebuilding.
+
+The profile also enables linked-list integrity checks, keeps AppArmor, adds BPF to the LSM order and turns off legacy BSD PTYs and unprivileged automatic TTY line-discipline loading. Hyper-V and Android Binder use built-in settings because upstream 7.3 does not accept Ubuntu's module values for these switches.
+
+Every selected setting must survive `olddefconfig`. If one changes, review the upstream symbol before updating the profile, its SHA-256 and the packaging revision in `kernel/recipe.json`. Revision 2 adds `-r2` to the kernel release so its image, headers and modules can coexist with the first build of the same upstream version.
 
 Each build begins with the [exact supplied elementary OS amd64 configuration](kernel/elementary-amd64.config) (SHA-256 pinned in `kernel/recipe.json`) and runs Kconfig's `olddefconfig` against the new kernel. Upstream may add/remove symbols. Necessary build-specific differences are an isolated Soltros suite suffix, clearing Canonical-only certificate paths, Kbuild-generated module signing keys, and compressed DWARF debug information to reduce build disk use. Rust, BTF, module signing and core hardware/storage configuration are checked rather than silently disabled. The resolved config is also provided in the CI artifact and installed under `/boot`. The build downloads a kernel.org release tarball, verifies its detached OpenPGP signature against allowed kernel.org release-key fingerprints, and deliberately does not publish `linux-libc-dev`, which would replace the distro's userspace headers, or standalone debug-symbol DEBs.
 

@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -49,33 +50,25 @@ def installed(directory,suite):
 
 def retain_two(directory,suite):
     """Keep two complete versioned Soltros kernel generations, never stock kernels."""
-    suffix=f'-soltros-{suite}'
+    # Recipe revisions are separate bootable kernels, including the original
+    # release without a revision suffix. Match only this suite's packages.
+    pattern = re.compile(r'linux-(image|headers)-(\d+\.\d+\.\d+)-soltros-'
+                         + re.escape(suite) + r'(?:-r([1-9]\d*))?')
     groups={}
     for deb in directory.glob('*.deb'):
         info=policy.deb_fields(deb)
-        name=info['Package']
-        if not name.endswith(suffix) or info.get('Architecture')!='amd64':
+        match=pattern.fullmatch(info['Package'])
+        if not match or info.get('Architecture')!='amd64':
             continue
-        for kind in ('image','headers'):
-            prefix='linux-'+kind+'-'
-            if name.startswith(prefix):
-                release=name[len(prefix):-len(suffix)]
-                try:
-                    key=policy.version_key(release)
-                except ValueError:
-                    continue
-                groups.setdefault(key,{})[kind]=deb
+        kind, version, revision=match.groups()
+        key=(policy.version_key(version), int(revision or '1'))
+        groups.setdefault(key,{})[kind]=deb
     complete=sorted((key for key,group in groups.items() if set(group)=={'image','headers'}),reverse=True)
     # Do not drop the active pair if a newer bundle could not be installed.
-    active=policy.version_key(policy.pin())
+    active=(policy.version_key(policy.pin()), policy.recipe()['revision'])
     if active not in complete:
         return
-    keep={active}
-    keep.update(key for key in complete[:2] if key<=active)
-    if len(keep)<2:
-        previous=next((key for key in complete if key<active),None)
-        if previous:
-            keep.add(previous)
+    keep=[key for key in complete if key <= active][:2]
     for key,group in groups.items():
         if key<active and key not in keep:
             for deb in group.values():
