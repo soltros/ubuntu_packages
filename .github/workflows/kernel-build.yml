@@ -10,7 +10,7 @@ permissions:
   contents: read
 concurrency:
   group: stable-kernel-build-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   targets:
     runs-on: ubuntu-24.04
@@ -39,8 +39,15 @@ jobs:
         env:
           SUITE: ${{ matrix.suite }}
           UBUNTU: ${{ matrix.ubuntu }}
+          KERNEL_RUST_VERSION: "1.93.1"
         run: |
-          docker run --rm --volume "$GITHUB_WORKSPACE:/work" --workdir /work \
+          # Use the same release of rustc and its matching library sources on
+          # all suites. Mount only that toolchain, not the runner's home.
+          rustup toolchain install "$KERNEL_RUST_VERSION" --profile minimal --component rust-src,rustfmt --no-self-update
+          sysroot=$(rustup run "$KERNEL_RUST_VERSION" rustc --print sysroot)
+          test -f "$sysroot/lib/rustlib/src/rust/library/core/src/lib.rs"
+          docker run --rm --env KERNEL_RUST_VERSION --volume "$sysroot:/opt/kernel-rust:ro" \
+            --volume "$GITHUB_WORKSPACE:/work" --workdir /work \
             "ubuntu:$UBUNTU" bash kernel/build.sh "$SUITE"
       - uses: actions/upload-artifact@v4
         with:

@@ -12,17 +12,22 @@ apt-get install -y --no-install-recommends ca-certificates curl gnupg xz-utils z
   python3 build-essential bc bison flex libssl-dev libelf-dev libdw-dev kmod \
   cpio rsync fakeroot dpkg-dev debhelper pahole pkg-config clang llvm libclang-dev \
   lz4 zlib1g-dev libzstd-dev openssl
-# Keep Rust enabled as in the supplied config. Ubuntu Noble uses versioned tools.
+# Kbuild assigns tool defaults itself. Use PATH so recursive make and
+# dpkg-buildpackage see the same binaries as the initial rustavailable probe.
 if [ "$suite" = noble ]; then
-  apt-get install -y --no-install-recommends rustc-1.85 rust-1.85-src bindgen-0.71 rustfmt-1.85
-  export RUSTC=rustc-1.85 RUSTDOC=rustdoc-1.85 BINDGEN=bindgen-0.71
-  export RUSTFMT=/usr/lib/rust-1.85/bin/rustfmt
+  apt-get install -y --no-install-recommends bindgen-0.71
+  ln -s "$(command -v bindgen-0.71)" /usr/local/bin/bindgen
 else
-  apt-get install -y --no-install-recommends rustc rust-src bindgen rustfmt
+  apt-get install -y --no-install-recommends bindgen
 fi
-rust_core=$(find -L /usr/src -path '*/library/core/src/lib.rs' -print -quit)
-test -n "$rust_core"
-export RUST_LIB_SRC=${rust_core%/core/src/lib.rs}
+export PATH="/opt/kernel-rust/bin:$PATH"
+test "$(rustc --print sysroot)" = /opt/kernel-rust
+export RUST_LIB_SRC=/opt/kernel-rust/lib/rustlib/src/rust/library
+test -s "$RUST_LIB_SRC/core/src/lib.rs"
+rustc --version --verbose
+test "$(rustc --version | cut -d' ' -f2)" = "${KERNEL_RUST_VERSION:?missing Rust version}"
+rustfmt --version
+bindgen --version
 
 info=$(python3 "$root/kernel/policy.py" info "$suite")
 value() { python3 -c 'import json,sys; print(json.load(sys.stdin)[sys.argv[1]])' "$1" <<<"$info"; }
