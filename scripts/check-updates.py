@@ -53,7 +53,7 @@ def release_asset(track):
             if match:
                 version=match['version']
                 subprocess.run(['dpkg','--validate-version',version],check=True,capture_output=True)
-                candidates.append((version,asset))
+                candidates.append((version,asset,release))
     if not candidates:
         raise ValueError('No stable Debian release asset matched '+track['asset_pattern'])
     best=candidates[0]
@@ -63,8 +63,10 @@ def release_asset(track):
             raise ValueError('Invalid release asset version')
         if newer.returncode==0:
             best=item
-    version,asset=best
-    extra={'url':asset['browser_download_url']}
+    version,asset,release=best
+    extra={'url':asset['browser_download_url'], 'release_tag':release['tag_name']}
+    if isinstance(release.get('id'),int) and release['id'] > 0:
+        extra['release_id']=release['id']
     if (asset.get('digest') or '').startswith('sha256:'):
         extra['sha256']=asset['digest'].split(':',1)[1]
     return version,extra
