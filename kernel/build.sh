@@ -9,9 +9,10 @@ test "$(dpkg --print-architecture)" = amd64
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y --no-install-recommends ca-certificates curl gnupg xz-utils zstd git \
-  python3 build-essential bc bison flex libssl-dev libelf-dev libdw-dev kmod \
+  python3 build-essential bc bison flex gawk libssl-dev libelf-dev libdw-dev kmod \
   cpio rsync fakeroot dpkg-dev debhelper pahole pkg-config clang llvm libclang-dev \
   lz4 zlib1g-dev libzstd-dev openssl
+command -v gawk >/dev/null
 # Kbuild assigns tool defaults itself. Use PATH so recursive make and
 # dpkg-buildpackage see the same binaries as the initial rustavailable probe.
 if [ "$suite" = noble ]; then
