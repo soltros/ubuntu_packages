@@ -1,0 +1,40 @@
+name: Check kernel.org stable updates
+on:
+  schedule:
+    - cron: '19 8 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: automatic-package-updates
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validate kernel policies
+        run: python3 -m unittest discover -s kernel/tests -v
+      - name: Refresh the active stable release pin (never mainline, RC or longterm)
+        run: python3 kernel/policy.py refresh
+      - name: Commit the new kernel pin
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- kernel/pin.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add kernel/pin.json
+          git commit -m 'chore(kernel): advance kernel.org stable release'
+          git push origin HEAD:main
+      - id: publication
+        name: Check all suite package indexes for the pinned kernel
+        run: python3 kernel/policy.py status
+      - name: Build or retry a missing stable kernel
+        if: steps.publication.outputs.ready != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run kernel-build.yml --repo "$GITHUB_REPOSITORY" --ref main

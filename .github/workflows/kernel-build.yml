@@ -1,0 +1,53 @@
+name: Build stable Linux kernel
+on:
+  push:
+    branches: [main]
+    paths: ['kernel/**', 'scripts/suites.json', '.github/workflows/kernel-build.yml']
+  pull_request:
+    paths: ['kernel/**', 'scripts/suites.json', '.github/workflows/kernel-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: stable-kernel-build-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  targets:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s kernel/tests -v
+      - id: matrix
+        run: echo "matrix=$(python3 kernel/policy.py matrix)" >> "$GITHUB_OUTPUT"
+  build:
+    needs: targets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.targets.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reclaim disk space on the disposable runner for kernel objects
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h "$GITHUB_WORKSPACE"
+      - name: Build native DEBs against the elementary OS configuration
+        env:
+          SUITE: ${{ matrix.suite }}
+          UBUNTU: ${{ matrix.ubuntu }}
+        run: |
+          docker run --rm --volume "$GITHUB_WORKSPACE:/work" --workdir /work \
+            "ubuntu:$UBUNTU" bash kernel/build.sh "$SUITE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kernel-debs-${{ matrix.suite }}
+          path: |
+            dist-kernel/*.deb
+            dist-kernel/config-*
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
