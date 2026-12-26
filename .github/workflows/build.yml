@@ -48,6 +48,9 @@ jobs:
           apt-get update
           DEBIAN_FRONTEND=noninteractive apt-get install -y ca-certificates git python3 curl xz-utils bzip2 file dpkg-dev debhelper fakeroot build-essential xvfb xauth
       - uses: actions/checkout@v4
+      - name: Prepare XEMU compiler on Noble
+        if: matrix.package == 'xemu' && matrix.suite == 'noble'
+        run: bash scripts/setup-xemu-toolchain.sh
       - name: Install package dependencies
         env:
           PACKAGE: ${{ matrix.package }}

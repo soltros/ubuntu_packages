@@ -60,7 +60,7 @@ def repackage(deb, output, version):
 
 def main():
     suite = os.environ.get('SUITE', 'stonking')
-    if suite not in ['resolute', 'stonking']: raise ValueError('Unsupported suite')
+    if suite not in builder.SUITES: raise ValueError('Unsupported suite')
     metadata = json.loads((HERE / 'package.json').read_text())
     p = json.loads((ROOT / 'packages.json').read_text())['xemu']
     if p['rev'] != metadata['base_revision']:

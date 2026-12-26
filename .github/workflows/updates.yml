@@ -2,7 +2,7 @@ name: Check upstream updates
 on:
   push:
     branches: [main]
-    paths: ['packages.json', 'scripts/check-updates.py', 'scripts/check-publication.py', 'tests/test_vendor_debs.py', '.github/workflows/updates.yml']
+    paths: ['packages.json', 'scripts/check-updates.py', 'scripts/check-publication.py', 'scripts/suites.json', 'tests/test_vendor_debs.py', '.github/workflows/updates.yml']
   workflow_run:
     workflows: [Publish signed APT repository]
     types: [completed]
@@ -62,7 +62,7 @@ jobs:
           # An absent output on scanner failure must never be interpreted as 'current'.
           if [ "$ATTENTION" != false ] || [ "$PUBLISHED" != true ]; then
             if [ "$ATTENTION" = false ]; then
-              printf '\\nPins are current, but awaiting confirmed publication in BOTH 26.04 and 26.10.\\n' >> update-report.md
+              printf '\\nPins are current, but awaiting confirmed publication in all supported Ubuntu suites (24.04, 26.04 and 26.10).\\n' >> update-report.md
             fi
             if [ -n "$issue" ]; then
               gh issue edit "$issue" --repo "$REPO" --body-file update-report.md --add-assignee soltros

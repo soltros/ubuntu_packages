@@ -12,7 +12,7 @@ Source recipes, pinned downloads, build checks, update reports, and signed APT p
 
 **23 standard definitions in [packages.json](packages.json), plus the independently built `xemu-perf` definition.**
 
-Targets: Ubuntu/Kubuntu 26.04 (`resolute`), Ubuntu/Kubuntu 26.10 (`stonking`). Each release must pass its own CI checks before publication.
+Targets: Ubuntu/Kubuntu 24.04 (`noble`), Ubuntu/Kubuntu 26.04 (`resolute`), Ubuntu/Kubuntu 26.10 (`stonking`). Each release must pass its own CI checks before publication.
 
 | Install name | Description | Pinned version | Architectures | Packaging | Update tracking | Definition |
 |---|---|---|---|---|---|---|
@@ -28,7 +28,7 @@ Targets: Ubuntu/Kubuntu 26.04 (`resolute`), Ubuntu/Kubuntu 26.10 (`stonking`). E
 | `hideout` | Hideout | 0.9.14 | amd64 | D source build | Upstream release; daily assigned issue | [packages.json](packages.json) |
 | `lichii` | Lichii native Switch emulator | 817 | amd64, arm64 | AppImage unpacked in CI; native files in DEB | Upstream release; daily assigned issue | [packages.json](packages.json) |
 | `pantheon-studio` | Pantheon Studio | 0.2.0 | amd64, arm64 | Meson source build | Locally maintained source | [packages.json](packages.json) |
-| `quick-settings-tray` | Quick Settings Tray | 1+git20261224055802.e7531c6 | amd64 | GNOME Shell extension | Upstream commit; daily assigned issue | [packages.json](packages.json) |
+| `quick-settings-tray` | Quick Settings Tray | 1+git20261224055802.e7531c6 | amd64 | GNOME Shell extension; resolute, stonking only | Upstream commit; daily assigned issue | [packages.json](packages.json) |
 | `recomplauncher` | RecompLauncher native desktop application | 0.95.0-beta.2 | amd64 | Upstream native DEB; adapted for existing package identity/repository | Upstream prerelease; daily assigned issue | [packages.json](packages.json) |
 | `sharpemu` | Sharpemu | 0.0.10-release.2 | amd64 | Upstream native binary archive | Upstream release; daily assigned issue | [packages.json](packages.json) |
 | `silo` | Silo browser picker with browser profile support | 1.4.1 | amd64 | Upstream native binary archive | Upstream release; daily assigned issue | [packages.json](packages.json) |
@@ -55,7 +55,7 @@ No AppImage is shipped or extracted at launch. Both build CI and the signed publ
 
 ### Vendor Debian applications
 
-Fresh, Bitwarden, Zettlr, Discord and BrowserOS are maintained here rather than downloaded by the post-installer. Their amd64 downloads are versioned and checksum-pinned; CI verifies each DEB's actual package name, version and architecture, then checks dependency resolution independently in Ubuntu 26.04 and 26.10. Successful builds enter the existing signed APT publication. Install/update them normally:
+Fresh, Bitwarden, Zettlr, Discord and BrowserOS are maintained here rather than downloaded by the post-installer. Their amd64 downloads are versioned and checksum-pinned; CI verifies each DEB's actual package name, version and architecture, then checks dependency resolution independently in Ubuntu 24.04, 26.04 and 26.10. Successful builds enter the existing signed APT publication. Install/update them normally:
 
 ```bash
 sudo apt update
@@ -69,7 +69,7 @@ The update scan runs daily and when tracking configuration changes, and maintain
 
 ## Supported targets
 
-The package targets are **Ubuntu/Kubuntu 26.04 (resolute) and 26.10 (stonking), amd64**. CI builds and validates each target in its own container. Kubuntu uses the same Ubuntu package archive.
+The package targets are **Ubuntu/Kubuntu 24.04 LTS (noble), 26.04 (resolute) and 26.10 (stonking), amd64**. CI builds and validates each target in its own container. Kubuntu uses the same Ubuntu package archive. Individual packages are published only after their target-specific build and dependency checks pass; Noble uses its own artifacts, not DEBs copied from newer Ubuntu releases. Quick Settings Tray currently supports GNOME Shell 50/51 only, so it is excluded from the Noble (GNOME 46) build and publication checks until a compatible version exists. Stable and optimized XEMU need LLVM 21, so their Noble build containers use the signed, version-specific LLVM archive (see `scripts/setup-xemu-toolchain.sh`); end users do not need to add that build-time archive.
 
 Pinned arm64 downloads are retained for Brave, ChatGPT, Codex and Waterfox. Lichii has a pinned arm64 AppImage for extraction, and xemu supports source builds on arm64. Termsmith, Pantheon Studio, and VPN Manager also have arm64 recipes. They can be built on an arm64 host, but arm64 is not yet published by the CI.
 
@@ -85,7 +85,7 @@ sudo apt install ca-certificates curl gnupg
 
 . /etc/os-release
 case "$VERSION_CODENAME" in
-  resolute|stonking) suite="$VERSION_CODENAME" ;;
+  noble|resolute|stonking) suite="$VERSION_CODENAME" ;;
   *) echo "This Ubuntu release is not supported yet"; exit 1 ;;
 esac
 
@@ -101,7 +101,7 @@ sudo apt update
 sudo apt install codex waterfox vpn-manager
 ```
 
-The flat APT layout is hosted as assets of the matching `apt-resolute` or `apt-stonking` GitHub Release. Packages use relative filenames in the signed index and can exceed Git's file-size limit. GitHub Pages and an external server are unnecessary.
+The flat APT layout is hosted as assets of the matching `apt-noble`, `apt-resolute` or `apt-stonking` GitHub Release. Packages use relative filenames in the signed index and can exceed Git's file-size limit. GitHub Pages and an external server are unnecessary.
 
 For a single application, download its `.deb` from the matching release and run:
 
@@ -143,9 +143,9 @@ The existing GitHub connection used to prepare this repository cannot create rep
 
 The [automatic package updater](.github/workflows/auto-update.yml) runs daily at **11:31 UTC**, or on demand through **Actions → Automatically update upstream packages → Run workflow**. It first runs the existing upstream scanner, then updates version pins, download URLs and SHA-256 checksums for supported prebuilt applications. The updater verifies that every declared architecture has an upstream download; for assets without a published SHA-256, it downloads and hashes the actual file, and validates Debian package metadata where applicable.
 
-When an update is found, the bot regenerates this package catalogue, runs the unit tests, commits updated recipes to `main` and explicitly dispatches the Ubuntu package build (GitHub's default token does not trigger a second push workflow). The existing build pipeline checks both Ubuntu 26.04 and 26.10, and the signed APT publisher recovers individually successful, current-recipe artifacts from trusted builds. Installed packages then receive updates through normal APT upgrades.
+When an update is found, the bot regenerates this package catalogue, runs the unit tests, commits updated recipes to `main` and explicitly dispatches the Ubuntu package build (GitHub's default token does not trigger a second push workflow). The existing build pipeline checks Ubuntu 24.04, 26.04 and 26.10, and the signed APT publisher recovers individually successful, current-recipe artifacts from trusted builds. Installed packages then receive updates through normal APT upgrades.
 
-The bot also advances tracked source revisions and reads BrowserOS's actual Debian version. The optimized xemu base follows stable xemu while retaining its reviewed patch; CI rejects incompatible patches. Failed or ambiguous upstream checks retain the last pin and raise an assigned failure issue. Each daily run checks both published indexes and retries missing versions even when no new upstream updates exist. No new signing key or personal access token is needed if the repository allows GitHub Actions to write contents and dispatch workflows.
+The bot also advances tracked source revisions and reads BrowserOS's actual Debian version. The optimized xemu base follows stable xemu while retaining its reviewed patch; CI rejects incompatible patches. Failed or ambiguous upstream checks retain the last pin and raise an assigned failure issue. Each daily run checks all published indexes, including optimized XEMU and retries missing versions even when no new upstream updates exist. No new signing key or personal access token is needed if the repository allows GitHub Actions to write contents and dispatch workflows.
 
 ## How automation works
 
@@ -155,7 +155,7 @@ The bot also advances tracked source revisions and reads BrowserOS's actual Debi
 
 Upstream scanning reports updates for review; it does not blindly replace versions or checksums. To update a binary package, change its version, versioned URL, and SHA256 in `packages.json`. Update all supported architecture pins together. For source packages, update the pinned `rev` and Debian version. Commit to `main`; successful checks trigger publishing.
 
-Each successful signed APT publication now removes obsolete versioned `.deb` assets from that Ubuntu suite's GitHub Release. Cleanup is driven by the newly published `Packages` index and runs only after `InRelease` is uploaded and both remote index files match. The publisher refuses to prune if any indexed package asset is missing and never deletes signing keys, APT metadata, or other non-DEB assets. Ubuntu 26.04 and 26.10 are handled separately. Previously published versions are not retained as downloadable release assets after a successful cleanup.\n\nPublishing uses a single concurrency group. GitHub Release uploads are not an atomic transaction: clients can briefly see an index mismatch during an update and should retry `apt update`. A failed package build leaves that package's previously published version available without blocking unrelated verified updates. Automation failures open assigned GitHub issues, updated until recovery.
+Each successful signed APT publication now removes obsolete versioned `.deb` assets from that Ubuntu suite's GitHub Release. Cleanup is driven by the newly published `Packages` index and runs only after `InRelease` is uploaded and both remote index files match. The publisher refuses to prune if any indexed package asset is missing and never deletes signing keys, APT metadata, or other non-DEB assets. Ubuntu 24.04, 26.04 and 26.10 are handled separately. Previously published versions are not retained as downloadable release assets after a successful cleanup.\n\nPublishing uses a single concurrency group. GitHub Release uploads are not an atomic transaction: clients can briefly see an index mismatch during an update and should retry `apt update`. A failed package build leaves that package's previously published version available without blocking unrelated verified updates. Automation failures open assigned GitHub issues, updated until recovery.
 
 ## Build and test locally
 
@@ -192,26 +192,27 @@ Manifest-only package changes (including supporting code in the same commit) sel
 
 ### Silo browser picker
 
-Install with `sudo apt install silo`, then launch **Silo**. Choose whether to register it as your default browser from inside the application; package installation does not change your current browser. The native amd64 release is checksum-pinned, checked on Ubuntu 26.10, and tracked by the normal daily update issue assigned to `soltros`. Only Silo builds when its recipe changes.
+Install with `sudo apt install silo`, then launch **Silo**. Choose whether to register it as your default browser from inside the application; package installation does not change your current browser. The native amd64 release is checksum-pinned, checked on each supported Ubuntu release, and tracked by the normal daily update issue assigned to `soltros`. Only Silo builds when its recipe changes.
 
 The package includes its HTTP/HTTPS desktop entry, icon, MIT licence, and Firefox native-messaging host. Use `sudo apt remove silo` to uninstall the packaged application; upstream's built-in uninstall is intended for a user-local installation. Existing browser defaults and user configuration are not modified by DEB maintainer scripts.
 
-## Ubuntu 26.04 and 26.10
+## Ubuntu 24.04, 26.04 and 26.10
 
-Both Ubuntu/Kubuntu releases have independent container builds and dependency checks:
+All three Ubuntu/Kubuntu releases have independent container builds and dependency checks:
 
 | Release | Codename | Signed release |
 |---|---|---|
+| 24.04 LTS | noble | `apt-noble` |
 | 26.04 LTS | resolute | `apt-resolute` |
 | 26.10 | stonking | `apt-stonking` |
 
-The optimized xemu workflow also builds both versions. Source-built DEBs carry the target suite in their version. Vendor DEBs are independently checked against each Ubuntu release. Artifact recovery only accepts jobs for the matching suite; publishing never copies another Ubuntu release's build into your index. The update checker tracks one set of upstream pins and checks that both signed releases contain those versions.
+The optimized xemu workflow also builds all three versions. Source-built DEBs carry the target suite in their version. Vendor DEBs are independently checked against each Ubuntu release. Artifact recovery only accepts jobs for the matching suite; publishing never copies another Ubuntu release's build into your index. The update checker tracks one set of upstream pins and checks that all three signed releases contain those versions.
 
 Use the matching suite in the APT setup commands below (run only after the matching signed release has been published):
 
 ```bash
 . /etc/os-release
-case "$VERSION_CODENAME" in resolute|stonking) suite="$VERSION_CODENAME" ;; *) echo 'Unsupported Ubuntu release'; exit 1 ;; esac
+case "$VERSION_CODENAME" in noble|resolute|stonking) suite="$VERSION_CODENAME" ;; *) echo 'Unsupported Ubuntu release'; exit 1 ;; esac
 base="https://github.com/soltros/ubuntu_packages/releases/download/apt-$suite"
 curl -fsSL "$base/soltros-archive-keyring.asc" | gpg --dearmor | sudo tee /etc/apt/keyrings/soltros.gpg >/dev/null
 echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/soltros.gpg] $base ./" | sudo tee /etc/apt/sources.list.d/soltros.list
@@ -236,4 +237,4 @@ The dedicated documentation workflow checks pull requests and automatically sync
 
 Install with `sudo apt install hellonzb` and launch **HelloNzb** from the desktop menu or run `hellonzb` in a terminal. The package installs the upstream HelloNzb **1.5.1** Java Swing JAR under `/usr/share/hellonzb/`, a shell launcher under `/usr/bin/`, an icon and an NZB file association. Java is an APT dependency rather than a bundled JVM. On Wayland desktops Swing runs through XWayland. Preferences and downloads remain user-specific.
 
-The release is pinned to SourceForge's 1.5.1 JAR with SHA-256 `c12cd91cbf991e85ae3930c4a4d31522a0b31b3ab8a42c98525387e1be2197ed` (also verified against the uploaded JAR). The Ubuntu 26.04 and 26.10 builds validate the package and smoke-test its Swing window under Xvfb. The `Architecture: all` package is Java bytecode, currently built in the amd64 CI matrix. The optional `par2` utility can support archive repairs; extraction tools may need separate installation.
+The release is pinned to SourceForge's 1.5.1 JAR with SHA-256 `c12cd91cbf991e85ae3930c4a4d31522a0b31b3ab8a42c98525387e1be2197ed` (also verified against the uploaded JAR). The Ubuntu 24.04, 26.04 and 26.10 builds validate the package and smoke-test its Swing window under Xvfb. The `Architecture: all` package is Java bytecode, currently built in the amd64 CI matrix. The optional `par2` utility can support archive repairs; extraction tools may need separate installation.

@@ -12,7 +12,7 @@ def write(base, path, data, executable=False):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--suite',choices=['resolute','stonking'],required=True)
+    ap.add_argument('--suite',choices=json.loads((ROOT/'scripts/suites.json').read_text()),required=True)
     ap.add_argument('--output',type=Path,required=True)
     ap.add_argument('--arch',choices=['amd64','arm64'],default='amd64')
     args=ap.parse_args()

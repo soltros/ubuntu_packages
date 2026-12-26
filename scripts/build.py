@@ -15,6 +15,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = json.loads((ROOT / 'packages.json').read_text())
+SUITES = json.loads((ROOT / 'scripts/suites.json').read_text())
 
 
 def run(*args, cwd=None, env=None):
@@ -174,6 +175,8 @@ Description: {p['description']}
 
 def build(name, arch, suite, output, allow_restricted=False):
     p = PACKAGES[name]
+    if suite not in SUITES or suite not in p.get('supported_suites', SUITES):
+        raise ValueError(f'{name} is not supported on Ubuntu {suite}')
     if not p.get('redistribute', True) and not allow_restricted:
         raise ValueError(p['reason'])
     if arch not in p['architectures']:
@@ -387,7 +390,7 @@ def main():
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument('package',choices=PACKAGES)
     a.add_argument('--arch',default=subprocess.check_output(['dpkg','--print-architecture'],text=True).strip())
-    a.add_argument('--suite',choices=['resolute','stonking'],default='stonking')
+    a.add_argument('--suite',choices=SUITES,default='stonking')
     a.add_argument('--output',type=Path,default=ROOT/'dist')
     a.add_argument('--allow-restricted',action='store_true')
     args=a.parse_args()

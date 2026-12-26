@@ -14,11 +14,11 @@ class CatalogueTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder)
             for path in ['scripts','experiments/xemu']:(root/path).mkdir(parents=True)
-            (root/'scripts/suites.json').write_text(json.dumps({'resolute':'26.04','stonking':'26.10'}))
+            (root/'scripts/suites.json').write_text(json.dumps({'noble':'24.04','resolute':'26.04','stonking':'26.10'}))
             (root/'experiments/xemu/package.json').write_text(json.dumps({'version':'1-1~stonking'}))
             (root/'packages.json').write_text(json.dumps({'new-app':{'deb_name':'actual-install-name','description':'A | B','version':'2.3','architectures':['amd64','arm64'],'kind':'deb','track':{'kind':'release'}}}))
             text=docs.catalogue(root)
-            for value in ['1 standard definitions','`actual-install-name`','2.3','amd64, arm64','A \\| B','daily assigned issue','`xemu-perf`','26.04','26.10']:
+            for value in ['1 standard definitions','`actual-install-name`','2.3','amd64, arm64','A \\| B','daily assigned issue','`xemu-perf`','24.04','26.04','26.10']:
                 self.assertIn(value,text)
             (root/'packages.json').write_text('{}')
             text=docs.catalogue(root)

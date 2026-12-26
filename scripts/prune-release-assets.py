@@ -9,6 +9,8 @@ import json
 from pathlib import Path
 import subprocess
 
+SUITES = json.loads(Path(__file__).with_name("suites.json").read_text())
+
 
 def indexed_debs(index):
     names = set()
@@ -53,7 +55,7 @@ def gh_json(*args):
 
 
 def prune(repo, suite, directory):
-    if suite not in ("resolute", "stonking"):
+    if suite not in SUITES:
         raise ValueError("Unrecognized Ubuntu suite")
     expected = indexed_debs((directory / "Packages").read_text())
     # The generated index must describe exactly the local DEBs being uploaded.
@@ -84,7 +86,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--repo", required=True)
-    parser.add_argument("--suite", choices=("resolute", "stonking"), required=True)
+    parser.add_argument("--suite", choices=SUITES, required=True)
     args = parser.parse_args()
     prune(args.repo, args.suite, args.directory)
 
