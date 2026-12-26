@@ -8,9 +8,6 @@ on:
       run_id:
         description: 'Completed trusted build run ID (blank to refresh existing packages)'
         required: false
-  push:
-    branches: [main]
-    paths: ['.github/workflows/publish.yml']
   schedule:
     - cron: '42 */2 * * *'
     - cron: '42 9 * * 0'
@@ -78,7 +75,11 @@ jobs:
             # A refresh reuses the last successful published snapshot; failed builds
             # never replace working packages or publish only half a migration.
             if gh release view "apt-$suite" --repo "$REPO" > /dev/null 2>&1; then
-              gh release download "apt-$suite" --repo "$REPO" --pattern '*.deb' --dir "repo-$suite"
+              # Keep the original filenames for comparison. Staging removes or
+              # replaces links, leaving unchanged DEBs on GitHub throughout.
+              mkdir -p "published-$suite"
+              gh release download "apt-$suite" --repo "$REPO" --pattern '*.deb' --dir "published-$suite"
+              cp -al "published-$suite/." "repo-$suite/"
             fi
             python3 experiments/publishing/reuse_artifacts.py "repo-$suite" --suite "$suite"
             if ! compgen -G "repo-$suite/*.deb" > /dev/null; then
@@ -91,7 +92,16 @@ jobs:
               gh release create "apt-$suite" --repo "$REPO" --title "Soltros Ubuntu — $suite" --notes "Signed APT repository for Ubuntu $suite. See README for installation."
             fi
             # Upload packages and indexes before InRelease, which is the trust root.
-            gh release upload "apt-$suite" --repo "$REPO" "repo-$suite/"*.deb "repo-$suite/Packages" "repo-$suite/Packages.gz" "repo-$suite/Release" "repo-$suite/Release.gpg" "repo-$suite/soltros-archive-keyring.asc" "repo-$suite/SHA256SUMS" --clobber
+            changed=()
+            for deb in "repo-$suite/"*.deb; do
+              if [[ ! "$deb" -ef "published-$suite/${deb##*/}" ]]; then
+                changed+=("$deb")
+              fi
+            done
+            if (( ${#changed[@]} )); then
+              gh release upload "apt-$suite" --repo "$REPO" "${changed[@]}" --clobber
+            fi
+            gh release upload "apt-$suite" --repo "$REPO" "repo-$suite/Packages" "repo-$suite/Packages.gz" "repo-$suite/Release" "repo-$suite/Release.gpg" "repo-$suite/soltros-archive-keyring.asc" "repo-$suite/SHA256SUMS" --clobber
             gh release upload "apt-$suite" --repo "$REPO" "repo-$suite/InRelease" --clobber
             # Clean up obsolete versioned DEBs only after the signed index is live.
             # The pruner verifies remote Packages/InRelease and required assets first.

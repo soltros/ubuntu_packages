@@ -18,6 +18,13 @@ def select(current, previous=None, paths=None, event='workflow_dispatch'):
     changed = [name for name in current if current[name] != previous.get(name)]
     if changed:
         return changed
+    # A retirement needs a new signed index, but unchanged DEBs are reusable.
+    if previous.keys() - current.keys() and not any(
+        p.startswith(('assets/', 'sources/')) or
+        (p.startswith('scripts/') and p not in {'scripts/auto-update.py', 'scripts/matrix.py'})
+        for p in paths or []
+    ):
+        return []
     if any(p == 'packages.json' or p.startswith(('scripts/', 'assets/', 'sources/', 'tests/')) for p in paths or []):
         return list(current)
     return []

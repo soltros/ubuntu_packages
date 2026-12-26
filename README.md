@@ -10,7 +10,7 @@ Source recipes, pinned downloads, build checks, update reports, and signed APT p
 
 <!-- BEGIN GENERATED PACKAGE LIST -->
 
-**23 standard definitions in [packages.json](packages.json), plus the independently built `xemu-perf` definition.**
+**22 standard definitions in [packages.json](packages.json), plus the independently built `xemu-perf` definition.**
 
 Targets: Ubuntu/Kubuntu 24.04 (`noble`), Ubuntu/Kubuntu 26.04 (`resolute`), Ubuntu/Kubuntu 26.10 (`stonking`). Each release must pass its own CI checks before publication.
 
@@ -19,7 +19,6 @@ Targets: Ubuntu/Kubuntu 24.04 (`noble`), Ubuntu/Kubuntu 26.04 (`resolute`), Ubun
 | `addwater` | Addwater | 1.3 | amd64 | Meson source build | Upstream tag; daily assigned issue | [packages.json](packages.json) |
 | `bitwarden` | Bitwarden password manager | 2026.10.4 | amd64 | Upstream native DEB | Upstream release_asset; daily assigned issue | [packages.json](packages.json) |
 | `brave-browser` | Brave | 1.101.68 | amd64, arm64 | Upstream native DEB; adapted for existing package identity/repository | Upstream release; daily assigned issue | [packages.json](packages.json) |
-| `browserclaw` | BrowserOS (BrowserClaw) browser | 155.0.8318.26 | amd64 | Upstream native DEB | Upstream release_asset; daily assigned issue | [packages.json](packages.json) |
 | `chatgpt` | Chatgpt | 26.1218.51550 | amd64, arm64 | Upstream native DEB | Upstream chatgpt; daily assigned issue | [packages.json](packages.json) |
 | `codex` | Codex | 0.180.0 | amd64, arm64 | Upstream native binary archive | Upstream release; daily assigned issue | [packages.json](packages.json) |
 | `discord` | Discord desktop client | 1.0.177 | amd64 | Upstream native DEB | Upstream discord; daily assigned issue | [packages.json](packages.json) |
@@ -55,17 +54,17 @@ No AppImage is shipped or extracted at launch. Both build CI and the signed publ
 
 ### Vendor Debian applications
 
-Fresh, Bitwarden, Zettlr, Discord and BrowserOS are maintained here rather than downloaded by the post-installer. Their amd64 downloads are versioned and checksum-pinned; CI verifies each DEB's actual package name, version and architecture, then checks dependency resolution independently in Ubuntu 24.04, 26.04 and 26.10. Successful builds enter the existing signed APT publication. Install/update them normally:
+Fresh, Bitwarden, Zettlr and Discord are maintained here rather than downloaded by the post-installer. Their amd64 downloads are versioned and checksum-pinned; CI verifies each DEB's actual package name, version and architecture, then checks dependency resolution independently in Ubuntu 24.04, 26.04 and 26.10. Successful builds enter the existing signed APT publication. Install/update them normally:
 
 ```bash
 sudo apt update
-sudo apt install fresh-editor bitwarden zettlr discord browserclaw
+sudo apt install fresh-editor bitwarden zettlr discord
 sudo apt upgrade
 ```
 
-Fresh's package version includes a Debian revision (`0.5.8-1`). The BrowserOS asset `0.52.1.1` currently identifies itself as package `browserclaw`, version `155.0.8318.26`. Its `upstream_version` is tracked separately so asset updates are detected despite that mismatch; inspect DEB metadata when changing the pin. No updater infers BrowserOS's version from its differently named Git tag.
+Fresh's package version includes a Debian revision (`0.5.8-1`).
 
-The update scan runs daily and when tracking configuration changes, and maintains the existing update issue assigned to `soltros`. Once all upstream pins are current, the issue remains open until the matching package versions are present in the signed APT release; a successful publisher triggers a final scan and closure. It scans stable DEB assets for Fresh, Bitwarden, Zettlr and BrowserOS, excludes unrelated Bitwarden CLI releases and Fresh's Debian-testing build, and uses Discord's official Linux update endpoint. New downloads and upstream SHA256 digests (when supplied) are included in the issue for review. Network failures or missing assets remain explicit errors. No new signing secret or separate publishing setup is needed.
+The update scan runs daily and when tracking configuration changes, and maintains the existing update issue assigned to `soltros`. Once all upstream pins are current, the issue remains open until the matching package versions are present in the signed APT release; a successful publisher triggers a final scan and closure. It scans stable DEB assets for Fresh, Bitwarden and Zettlr, excludes unrelated Bitwarden CLI releases and Fresh's Debian-testing build, and uses Discord's official Linux update endpoint. New downloads and upstream SHA256 digests (when supplied) are included in the issue for review. Network failures or missing assets remain explicit errors. No new signing secret or separate publishing setup is needed.
 
 ## Supported targets
 
@@ -84,8 +83,9 @@ sudo apt update
 sudo apt install ca-certificates curl gnupg
 
 . /etc/os-release
-case "$VERSION_CODENAME" in
-  noble|resolute|stonking) suite="$VERSION_CODENAME" ;;
+ubuntu_suite="${UBUNTU_CODENAME:-${VERSION_CODENAME:-}}"
+case "$ubuntu_suite" in
+  noble|resolute|stonking) suite="$ubuntu_suite" ;;
   *) echo "This Ubuntu release is not supported yet"; exit 1 ;;
 esac
 
@@ -145,13 +145,13 @@ The [automatic package updater](.github/workflows/auto-update.yml) runs daily at
 
 When an update is found, the bot regenerates this package catalogue, runs the unit tests, commits updated recipes to `main` and explicitly dispatches the Ubuntu package build (GitHub's default token does not trigger a second push workflow). The existing build pipeline checks Ubuntu 24.04, 26.04 and 26.10, and the signed APT publisher recovers individually successful, current-recipe artifacts from trusted builds. Installed packages then receive updates through normal APT upgrades.
 
-The bot also advances tracked source revisions and reads BrowserOS's actual Debian version. The optimized xemu base follows stable xemu while retaining its reviewed patch; CI rejects incompatible patches. Failed or ambiguous upstream checks retain the last pin and raise an assigned failure issue. Each daily run checks all published indexes, including optimized XEMU and retries missing versions even when no new upstream updates exist. No new signing key or personal access token is needed if the repository allows GitHub Actions to write contents and dispatch workflows.
+The bot also advances tracked source revisions. The optimized xemu base follows stable xemu while retaining its reviewed patch; CI rejects incompatible patches. Failed or ambiguous upstream checks retain the last pin and raise an assigned failure issue. Each daily run checks all published indexes, including optimized XEMU and retries missing versions even when no new upstream updates exist. No new signing key or personal access token is needed if the repository allows GitHub Actions to write contents and dispatch workflows.
 
 ## How automation works
 
 - **Build Ubuntu packages:** runs on package-related pushes, pull requests, or manual dispatch. Each app gets an isolated Ubuntu build for each supported release. Downloads are SHA256 checked. Source builds use pinned upstream revisions. Debian metadata, archive contents, and dependency resolution are checked. Build artifacts are kept for 14 days.
 - **Check upstream updates:** checks upstream releases, stable tags and branches daily, with stable-only tracking for stable apps and prereleases for RecompLauncher. It maintains one update issue assigned to `soltros` and saves JSON/Markdown reports. Network/API failures are shown as errors, never as “up to date.” Bundled apps are reported separately as local source.
-- **Publish signed APT repository:** publishes individually successful, current-recipe package artifacts from trusted main-branch builds. PR artifacts cannot trigger a trusted publication. A weekly refresh renews signed metadata for the last working package set. Metadata expires after 14 days, so a stalled publisher is visible to APT.
+- **Publish signed APT repository:** publishes individually successful, current-recipe package artifacts from trusted main-branch builds. New suites wait for the full standard package set. Refreshes retain working versions when individual jobs fail and only upload new or replaced DEBs. PR artifacts cannot trigger a trusted publication. A weekly refresh renews signed metadata for the last working package set. Metadata expires after 14 days, so a stalled publisher is visible to APT.
 
 Upstream scanning reports updates for review; it does not blindly replace versions or checksums. To update a binary package, change its version, versioned URL, and SHA256 in `packages.json`. Update all supported architecture pins together. For source packages, update the pinned `rev` and Debian version. Commit to `main`; successful checks trigger publishing.
 
@@ -212,7 +212,8 @@ Use the matching suite in the APT setup commands below (run only after the match
 
 ```bash
 . /etc/os-release
-case "$VERSION_CODENAME" in noble|resolute|stonking) suite="$VERSION_CODENAME" ;; *) echo 'Unsupported Ubuntu release'; exit 1 ;; esac
+ubuntu_suite="${UBUNTU_CODENAME:-${VERSION_CODENAME:-}}"
+case "$ubuntu_suite" in noble|resolute|stonking) suite="$ubuntu_suite" ;; *) echo 'Unsupported Ubuntu release'; exit 1 ;; esac
 base="https://github.com/soltros/ubuntu_packages/releases/download/apt-$suite"
 curl -fsSL "$base/soltros-archive-keyring.asc" | gpg --dearmor | sudo tee /etc/apt/keyrings/soltros.gpg >/dev/null
 echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/soltros.gpg] $base ./" | sudo tee /etc/apt/sources.list.d/soltros.list

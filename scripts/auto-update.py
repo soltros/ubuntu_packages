@@ -14,7 +14,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
 AUTO = frozenset(('brave', 'chatgpt', 'codex', 'lichii', 'recomplauncher',
                   'sharpemu', 'waterfox', 'vacuumtube', 'fresh', 'bitwarden',
-                  'zettlr', 'discord', 'silo', 'browseros', 'addwater', 'hideout', 'xemu', 'xenia', 'quick-settings-tray'))
+                  'zettlr', 'discord', 'silo', 'addwater', 'hideout', 'xemu', 'xenia', 'quick-settings-tray'))
 SHA256 = re.compile(r'^[a-f0-9]{64}$')
 
 
@@ -116,7 +116,7 @@ def update_one(name, p, row):
             if not source.startswith(prefix):
                 raise ValueError('Missing trusted release asset link')
             # The asset filename is the final component; the tag can contain
-            # slashes (e.g. browserclaw/v0.54.0.7), escaped or unescaped.
+            # slashes, escaped or unescaped.
             rest = source[len(prefix):]
             if '/' not in rest:
                 raise ValueError('Missing release tag or filename')
@@ -162,20 +162,6 @@ def update_one(name, p, row):
         filename = urllib.parse.unquote(urllib.parse.urlsplit(url).path.rsplit('/', 1)[-1])
         digest = assets.get(filename, {}).get('digest', '')
         digest = digest[7:] if digest and digest.startswith('sha256:') else ''
-        if name == 'browseros':
-            with tempfile.NamedTemporaryFile(suffix='.deb') as temp:
-                subprocess.run(['curl', '-fLsS', '--proto', '=https', '--proto-redir', '=https', '--max-time', '600', '-o', temp.name, url], check=True)
-                package, version, architecture = [subprocess.check_output(['dpkg-deb', '-f', temp.name, field], text=True).strip() for field in ('Package', 'Version', 'Architecture')]
-                if (package, architecture) != (p['deb_name'], arch):
-                    raise ValueError('BrowserOS package identity changed')
-                subprocess.run(['dpkg', '--compare-versions', version, 'gt', p['version']], check=True)
-                with open(temp.name, 'rb') as stream:
-                    actual_digest = hashlib.file_digest(stream, 'sha256').hexdigest()
-                if digest and digest != actual_digest:
-                    raise ValueError('BrowserOS digest mismatch')
-                digest = actual_digest
-                result['version'] = version
-                result['upstream_version'] = latest
         if not SHA256.fullmatch(digest):
             deb = p.get('upstream_deb_name', p.get('deb_name', name)) if p['kind'] == 'deb' else None
             digest = hash_download(url, deb_name=deb, version=latest, arch=arch)

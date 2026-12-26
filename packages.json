@@ -399,27 +399,6 @@
       "kind": "discord"
     }
   },
-  "browseros": {
-    "version": "155.0.8318.26",
-    "kind": "deb",
-    "architectures": [
-      "amd64"
-    ],
-    "description": "BrowserOS (BrowserClaw) browser",
-    "deb_name": "browserclaw",
-    "downloads": {
-      "amd64": {
-        "url": "https://github.com/browseros-ai/BrowserOS/releases/download/browserclaw/v0.52.0/BrowserOS_neo_v0.52.1.1_amd64.deb",
-        "sha256": "d5ebe332d863768afb3c63995b092f6cab0db59290ac5859cbcc47ae001e6ada"
-      }
-    },
-    "track": {
-      "kind": "release_asset",
-      "repo": "browseros-ai/BrowserOS",
-      "asset_pattern": "^BrowserOS_neo_v(?P<version>[0-9.]+)_amd64\\.deb$"
-    },
-    "upstream_version": "0.52.1.1"
-  },
   "silo": {
     "version": "1.4.1",
     "kind": "archive",
