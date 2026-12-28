@@ -19,7 +19,7 @@ Targets: Ubuntu/Kubuntu 24.04 (`noble`), Ubuntu/Kubuntu 26.04 (`resolute`), Ubun
 | `addwater` | Addwater | 1.3 | amd64 | Meson source build | Upstream tag; daily assigned issue | [packages.json](packages.json) |
 | `bitwarden` | Bitwarden password manager | 2026.10.4 | amd64 | Upstream native DEB | Upstream release_asset; daily assigned issue | [packages.json](packages.json) |
 | `brave-browser` | Brave | 1.101.68 | amd64, arm64 | Upstream native DEB; adapted for existing package identity/repository | Upstream release; daily assigned issue | [packages.json](packages.json) |
-| `chatgpt` | Chatgpt | 26.1218.51550 | amd64, arm64 | Upstream native DEB | Upstream chatgpt; daily assigned issue | [packages.json](packages.json) |
+| `chatgpt` | Chatgpt | 26.1218.102019 | amd64, arm64 | Upstream native DEB | Upstream chatgpt; daily assigned issue | [packages.json](packages.json) |
 | `codex` | Codex | 0.180.0 | amd64, arm64 | Upstream native binary archive | Upstream release; daily assigned issue | [packages.json](packages.json) |
 | `discord` | Discord desktop client | 1.0.177 | amd64 | Upstream native DEB | Upstream discord; daily assigned issue | [packages.json](packages.json) |
 | `fresh-editor` | Fresh terminal editor | 0.5.13-1 | amd64 | Upstream native DEB | Upstream release_asset; daily assigned issue | [packages.json](packages.json) |
@@ -34,7 +34,7 @@ Targets: Ubuntu/Kubuntu 24.04 (`noble`), Ubuntu/Kubuntu 26.04 (`resolute`), Ubun
 | `termsmith` | Termsmith | 0.2.0 | amd64, arm64 | Meson source build | Locally maintained source | [packages.json](packages.json) |
 | `vacuumtube` | VacuumTube YouTube TV desktop client | 2.1.1 | amd64, arm64 | Upstream native DEB | Upstream release; daily assigned issue | [packages.json](packages.json) |
 | `vpn-manager` | Vpn Manager | 0.2.0 | amd64, arm64 | Bundled Python app | Locally maintained source | [packages.json](packages.json) |
-| `waterfox` | Waterfox | 6.7.10 | amd64, arm64 | Upstream native binary archive | Upstream release; daily assigned issue | [packages.json](packages.json) |
+| `waterfox` | Waterfox | 6.7.11 | amd64, arm64 | Upstream native binary archive | Upstream release; daily assigned issue | [packages.json](packages.json) |
 | `xemu` | Native original Xbox emulator | 0.8.141 | amd64, arm64 | Native source build with upstream Debian rules | Upstream release; daily assigned issue | [packages.json](packages.json) |
 | `xenia` | Xenia | 0~git95a5c3e | amd64 | Native Linux source build | Upstream commit; daily assigned issue | [packages.json](packages.json) |
 | `zettlr` | Zettlr Markdown editor | 4.11.1 | amd64 | Upstream native DEB | Upstream release_asset; daily assigned issue | [packages.json](packages.json) |

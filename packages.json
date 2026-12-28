@@ -25,7 +25,7 @@
     }
   },
   "chatgpt": {
-    "version": "26.1218.51550",
+    "version": "26.1218.102019",
     "kind": "deb",
     "architectures": [
       "amd64",
@@ -34,12 +34,12 @@
     "description": "Chatgpt",
     "downloads": {
       "amd64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.51550_amd64.deb",
-        "sha256": "cb236399f84e7c71f5507bf3c5f1bebed5e1d23e69c941ffd336899a00444201"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.102019_amd64.deb",
+        "sha256": "1b51bd484ca2c148fd7bee1f10254dce95750dc8c8853d6e8aa9c10072b6e90b"
       },
       "arm64": {
-        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.51550_arm64.deb",
-        "sha256": "b5eeb77a556ae83bc573e1a1c756df1e4a126e8d1e34ab9777688a5e2eebec26"
+        "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.102019_arm64.deb",
+        "sha256": "d4ff99652f15abe1568dbf296e83f65ed5098fdb70950005725a44de2df73965"
       }
     },
     "track": {
@@ -142,7 +142,7 @@
     }
   },
   "waterfox": {
-    "version": "6.7.10",
+    "version": "6.7.11",
     "kind": "archive",
     "architectures": [
       "amd64",
@@ -151,12 +151,12 @@
     "description": "Waterfox",
     "downloads": {
       "amd64": {
-        "url": "https://cdn.waterfox.com/waterfox/releases/6.7.10/Linux_x86_64/waterfox-6.7.10.tar.bz2",
-        "sha256": "e22b00ec2c52b53d8d82791472a0e7d36c82ee8ef88f7aa6c112577453aaaeb7"
+        "url": "https://cdn.waterfox.com/waterfox/releases/6.7.11/Linux_x86_64/waterfox-6.7.11.tar.bz2",
+        "sha256": "6334cd7b033ff0d6353a2c75c5f112c87947d4f8d409d3a64233d31342b58fe6"
       },
       "arm64": {
-        "url": "https://cdn.waterfox.com/waterfox/releases/6.7.10/Linux_aarch64/waterfox-6.7.10.tar.bz2",
-        "sha256": "ee1cd6e74604217472c8c55881efbd3915d69397ed9079e5b29548ded0ae7d36"
+        "url": "https://cdn.waterfox.com/waterfox/releases/6.7.11/Linux_aarch64/waterfox-6.7.11.tar.bz2",
+        "sha256": "c3dc604570950d6799a8e09b2d560737882cc273b314c1c3cfb8fa951f80841d"
       }
     },
     "strip": 1,
