@@ -73,7 +73,7 @@
     }
   },
   "lichii": {
-    "version": "817",
+    "version": "861",
     "architectures": [
       "amd64",
       "arm64"
@@ -89,12 +89,12 @@
     "build_depends": "squashfs-tools, libfontconfig1, libharfbuzz0b, libfribidi0, libegl1, libopengl0, libusb-1.0-0",
     "downloads": {
       "amd64": {
-        "url": "https://github.com/zortos293/Lichii/releases/download/build-817/lichii-linux-x86_64.AppImage",
-        "sha256": "a89c3a5a832527869bec9f2fa85eb6dba478e1c9d293b29cef45123a0f4e7f20"
+        "url": "https://github.com/zortos293/Lichii/releases/download/build-861/lichii-linux-x86_64.AppImage",
+        "sha256": "92cdf8de6d971a16ca7bda934339f69df55e4dfc5f591339d40e2a58a5e60599"
       },
       "arm64": {
-        "url": "https://github.com/zortos293/Lichii/releases/download/build-817/lichii-linux-aarch64.AppImage",
-        "sha256": "3b1d892b3258a0a0b9fc596de8406e062dfeb4d72e4ab230908169e759ebcdf7"
+        "url": "https://github.com/zortos293/Lichii/releases/download/build-861/lichii-linux-aarch64.AppImage",
+        "sha256": "a681f8923ebdd131757d2af3a5bd88ca6e89f448afd2a471706ab0524a2a33f4"
       }
     }
   },
