@@ -321,11 +321,15 @@ def build(name, arch, suite, output, allow_restricted=False):
                 write(stage,'usr/share/vpn-manager/vpn-manager-helper','#!/bin/sh\nexport PATH=/usr/sbin:/usr/bin:/sbin:/bin\nexec /usr/bin/python3 -I /usr/share/vpn-manager/helper.py\n',0o755)
                 write(stage,'usr/share/doc/vpn-manager/copyright',(src/'LICENSE').read_text())
             elif kind == 'yt-tv':
-                binary = stage/'usr/bin/yt-tv'
+                binary = stage/'usr/lib/yt-tv/launch'
                 binary.parent.mkdir(parents=True, exist_ok=True)
                 run('cc', '-O2', '-Wall', '-Wextra', '-fstack-protector-strong',
                     '-D_FORTIFY_SOURCE=2', '-fPIE', '-pie', '-Wl,-z,relro,-z,now',
                     '-s', src/'yt-tv.c', '-o', binary)
+                write(stage, 'usr/lib/yt-tv/sponsor.py', (src/'sponsor.py').read_text(), 0o755)
+                write(stage, 'usr/lib/yt-tv/sponsor.js', (src/'sponsor.js').read_text())
+                (stage/'usr/bin').mkdir(parents=True, exist_ok=True)
+                (stage/'usr/bin/yt-tv').symlink_to('../lib/yt-tv/sponsor.py')
                 overlay = stage/'usr/lib/yt-tv/overlay'
                 overlay.parent.mkdir(parents=True, exist_ok=True)
                 run('cc', '-O2', '-Wall', '-Wextra', '-fstack-protector-strong',

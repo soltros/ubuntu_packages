@@ -34,13 +34,24 @@ binary by commit and SHA-256 in `packages.json`, then regenerate the catalogue.
 
 Install with `sudo apt install yt-tv`. Launch **YT TV** from the menu or run
 `yt-tv --windowed` for a window. The full-screen default opens youtube.com/tv
-with a Samsung Smart TV user agent. Google Chrome is preferred, followed by
-Brave and Chromium. Each browser uses a separate persistent profile. Use
+with a Samsung Smart TV user agent. Brave is preferred, followed by
+Google Chrome and Chromium. Each browser uses a separate persistent profile. Use
 the arrow keys, Enter and Escape to navigate and Alt+F4 to exit.
 Move the pointer to any edge of the YT TV window to show the floating
 fullscreen button. Click to switch modes without reloading the video. Move
 away to hide it. The control uses X11 or XWayland and only appears while
 YT TV is active. On a Wayland-only session without XWayland, use F11.
+Click **SponsorBlock** in the edge overlay or press **S** on the TV page
+to change settings. Arrow keys and Enter work in the panel. Sponsorships,
+self-promotions and subscription reminders are skipped by default. Intros,
+outros and non-music sections are optional. Click **Undo** or press **U**
+within 6.5 seconds to replay a skip. Preferences are saved in the TV profile.
+
+The app communicates with its own browser via a local pipe without a listening
+port. It requests community timestamps from [SponsorBlock](https://sponsor.ajay.app/)
+using the first four hex characters of the video's SHA-256 ID hash. The service
+sees your IP address. Disable automatic skipping to stop new requests.
+If unavailable, videos play normally. Brave Shields settings are unchanged.
 This unofficial client depends on YouTube's TV site for sign-in, linking,
 playback formats and feature availability.
 
@@ -77,7 +88,7 @@ Targets: Ubuntu/Kubuntu 24.04 (`noble`), Ubuntu/Kubuntu 26.04 (`resolute`), Ubun
 | `waterfox` | Waterfox | 6.7.11 | amd64, arm64 | Upstream native binary archive | Upstream release; daily assigned issue | [packages.json](packages.json) |
 | `xemu` | Native original Xbox emulator | 0.8.141 | amd64, arm64 | Native source build with upstream Debian rules | Upstream release; daily assigned issue | [packages.json](packages.json) |
 | `xenia` | Xenia | 0~git95a5c3e | amd64 | Native Linux source build | Upstream commit; daily assigned issue | [packages.json](packages.json) |
-| `yt-tv` | Full-screen YouTube for TV with a dedicated Chrome profile | 1.1.0 | amd64 | Native Chrome app launcher; stonking only | Locally maintained source | [packages.json](packages.json) |
+| `yt-tv` | YouTube for TV with Brave, Chrome or Chromium and built-in SponsorBlock | 1.2.0 | amd64 | Native Chrome app launcher; stonking only | Locally maintained source | [packages.json](packages.json) |
 | `zettlr` | Zettlr Markdown editor | 4.11.1 | amd64 | Upstream native DEB | Upstream release_asset; daily assigned issue | [packages.json](packages.json) |
 | `xemu-perf` | XEMU (Optimizations) | 0.8.141-1soltrosperf1 (+ target suite) | amd64 | Native source build with pinned Vulkan cache patch | Dedicated daily source/patch checks and assigned issue | [package.json](experiments/xemu/package.json) |
 

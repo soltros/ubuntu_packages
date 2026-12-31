@@ -9,7 +9,7 @@
 #include <time.h>
 #include <unistd.h>
 
-enum { W = 192, H = 48, EDGE = 9, HIDE_MS = 2400 };
+enum { W = 304, H = 48, EDGE = 9, HIDE_MS = 2400 };
 static Display *d;
 static Window root, panel;
 static Atom active, clients, state, fullscreen;
@@ -112,6 +112,13 @@ static void draw(int full, int hover) {
     cairo_set_source_rgb(c, 1, 1, 1);
     cairo_move_to(c, 46, 30);
     cairo_show_text(c, full ? "Exit fullscreen" : "Go fullscreen");
+    cairo_set_source_rgb(c, 1, .45, .48);
+    cairo_set_font_size(c, 14);
+    cairo_move_to(c, 181, 30);
+    cairo_show_text(c, "SponsorBlock");
+    cairo_move_to(c, 168, 10);
+    cairo_line_to(c, 168, 38);
+    cairo_stroke(c);
     cairo_destroy(c);
     cairo_surface_flush(surface);
 }
@@ -152,7 +159,8 @@ int main(void) {
             if (e.type == Expose) repaint = 1;
             if (visible && e.type == ButtonPress && e.xbutton.button == Button1 &&
                 current() == target && is_tv(target)) {
-                toggle(target);
+                if (e.xbutton.x < 168) toggle(target);
+                else if (write(STDOUT_FILENO, "settings\n", 9) < 0) goto done;
                 cooldown = t+600;
                 until = 0;
             }

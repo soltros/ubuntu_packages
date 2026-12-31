@@ -23,11 +23,7 @@ int main(int argc, char **argv) {
     }
     const char *display = getenv("DISPLAY");
     int x11 = display && *display;
-    if (x11 && !access("/usr/lib/yt-tv/overlay", X_OK) && fork() == 0) {
-        execl("/usr/lib/yt-tv/overlay", "yt-tv-overlay", (char *)NULL);
-        _exit(1);
-    }
-    const char *browsers[] = {"google-chrome-stable", "google-chrome", "brave-browser",
+    const char *browsers[] = {"brave-browser", "google-chrome-stable", "google-chrome",
                               "chromium-browser", "chromium", NULL};
     for (int i = 0; browsers[i]; ++i) {
         // Ubuntu's confined Chromium can only persist profiles inside its snap data.
@@ -35,10 +31,10 @@ int main(int argc, char **argv) {
         char *profile;
         if (asprintf(&profile, "--user-data-dir=%s/%s", home,
                      snap ? "snap/chromium/common/soltros-yt-tv" :
-                     i == 2 ? ".config/soltros-yt-tv/brave" :
+                     i == 0 ? ".config/soltros-yt-tv/brave" :
                      i >= 3 ? ".config/soltros-yt-tv/chromium" : ".config/soltros-yt-tv/chrome") < 0)
             return 1;
-        execlp(browsers[i], browsers[i], profile, agent, "--no-first-run",
+        execlp(browsers[i], browsers[i], profile, agent, "--remote-debugging-pipe", "--no-first-run",
                "--no-default-browser-check", "--disable-background-mode",
                x11 ? "--ozone-platform=x11" : "--ozone-platform=auto",
                "--class=yt-tv", "--app=https://www.youtube.com/tv",

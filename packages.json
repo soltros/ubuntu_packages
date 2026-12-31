@@ -462,17 +462,17 @@
     "revision": "1soltros2"
   },
   "yt-tv": {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "kind": "yt-tv",
     "architectures": [
       "amd64"
     ],
-    "description": "Full-screen YouTube for TV with a dedicated Chrome profile",
+    "description": "YouTube for TV with Brave, Chrome or Chromium and built-in SponsorBlock",
     "supported_suites": [
       "stonking"
     ],
     "local": "sources/yt-tv",
-    "depends": "libc6 (>= 2.34), google-chrome-stable | brave-browser | chromium-browser | chromium, libx11-6, libcairo2",
+    "depends": "libc6 (>= 2.34), python3, ca-certificates, brave-browser | google-chrome-stable | chromium-browser | chromium, libx11-6, libcairo2",
     "build_depends": "desktop-file-utils, libx11-dev, libcairo2-dev, openbox, xdotool, x11-utils, xvfb, xauth, fonts-dejavu-core",
     "recommends": "xwayland"
   },
