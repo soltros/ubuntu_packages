@@ -462,7 +462,7 @@
     "revision": "1soltros2"
   },
   "yt-tv": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "kind": "yt-tv",
     "architectures": [
       "amd64"
@@ -472,8 +472,9 @@
       "stonking"
     ],
     "local": "sources/yt-tv",
-    "depends": "libc6 (>= 2.34), google-chrome-stable | brave-browser | chromium-browser | chromium",
-    "build_depends": "desktop-file-utils"
+    "depends": "libc6 (>= 2.34), google-chrome-stable | brave-browser | chromium-browser | chromium, libx11-6, libcairo2",
+    "build_depends": "desktop-file-utils, libx11-dev, libcairo2-dev, openbox, xdotool, x11-utils, xvfb, xauth, fonts-dejavu-core",
+    "recommends": "xwayland"
   },
   "supraviolet-desktop": {
     "version": "0.1.0-1soltros1~stonking",

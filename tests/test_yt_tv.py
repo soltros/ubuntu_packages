@@ -13,7 +13,7 @@ class TVTests(unittest.TestCase):
             folder = Path(tmp)
             app = folder/'yt-tv'
             subprocess.run(['cc', '-Wall', '-Werror', ROOT/'sources/yt-tv/yt-tv.c', '-o',app],check=True)
-            env = dict(os.environ, HOME=tmp, PATH=tmp)
+            env = dict(os.environ, HOME=tmp, PATH=tmp, DISPLAY=":99999")
             for name in ['google-chrome-stable','brave-browser']:
                 browser = folder/name
                 browser.write_text('#!/bin/sh\nprintf "%s\\n" "$0" "$@"\n')
@@ -21,6 +21,8 @@ class TVTests(unittest.TestCase):
             for args in [[],['--windowed']]:
                 rows=subprocess.check_output([app,*args],env=env,text=True).splitlines()
                 self.assertEqual(rows[0],str(folder/'google-chrome-stable'))
+                self.assertIn('--ozone-platform=x11',rows)
+                self.assertIn('--class=yt-tv',rows)
                 self.assertIn('--app=https://www.youtube.com/tv',rows)
                 self.assertIn('--user-data-dir='+tmp+'/.config/soltros-yt-tv/chrome',rows)
                 self.assertTrue(any(a.startswith('--user-agent=') and 'SMART-TV' in a for a in rows))

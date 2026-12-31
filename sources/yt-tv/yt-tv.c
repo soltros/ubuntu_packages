@@ -21,6 +21,12 @@ int main(int argc, char **argv) {
         fputs("YT TV needs an absolute home directory.\n", stderr);
         return 1;
     }
+    const char *display = getenv("DISPLAY");
+    int x11 = display && *display;
+    if (x11 && !access("/usr/lib/yt-tv/overlay", X_OK) && fork() == 0) {
+        execl("/usr/lib/yt-tv/overlay", "yt-tv-overlay", (char *)NULL);
+        _exit(1);
+    }
     const char *browsers[] = {"google-chrome-stable", "google-chrome", "brave-browser",
                               "chromium-browser", "chromium", NULL};
     for (int i = 0; browsers[i]; ++i) {
@@ -34,6 +40,7 @@ int main(int argc, char **argv) {
             return 1;
         execlp(browsers[i], browsers[i], profile, agent, "--no-first-run",
                "--no-default-browser-check", "--disable-background-mode",
+               x11 ? "--ozone-platform=x11" : "--ozone-platform=auto",
                "--class=yt-tv", "--app=https://www.youtube.com/tv",
                windowed ? "--window-size=1280,720" : "--start-fullscreen", (char *)NULL);
         int reason = errno;

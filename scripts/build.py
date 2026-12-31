@@ -326,6 +326,12 @@ def build(name, arch, suite, output, allow_restricted=False):
                 run('cc', '-O2', '-Wall', '-Wextra', '-fstack-protector-strong',
                     '-D_FORTIFY_SOURCE=2', '-fPIE', '-pie', '-Wl,-z,relro,-z,now',
                     '-s', src/'yt-tv.c', '-o', binary)
+                overlay = stage/'usr/lib/yt-tv/overlay'
+                overlay.parent.mkdir(parents=True, exist_ok=True)
+                run('cc', '-O2', '-Wall', '-Wextra', '-fstack-protector-strong',
+                    '-D_FORTIFY_SOURCE=2', '-fPIE', '-pie', '-Wl,-z,relro,-z,now',
+                    '-s', src/'overlay.c', '-o', overlay, '-lX11', '-lcairo')
+                run('timeout', '35s', 'xvfb-run', '-a', 'bash', src/'check-overlay.sh', overlay)
                 run('desktop-file-validate', src/'yt-tv.desktop')
                 write(stage, 'usr/share/applications/yt-tv.desktop', (src/'yt-tv.desktop').read_text())
                 write(stage, 'usr/share/icons/hicolor/scalable/apps/yt-tv.svg', (src/'yt-tv.svg').read_text())
