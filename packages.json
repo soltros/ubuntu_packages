@@ -474,5 +474,22 @@
     "local": "sources/yt-tv",
     "depends": "libc6 (>= 2.34), google-chrome-stable | brave-browser | chromium-browser | chromium",
     "build_depends": "desktop-file-utils"
+  },
+  "supraviolet-desktop": {
+    "version": "0.1.0-1soltros1~stonking",
+    "kind": "deb",
+    "architectures": [
+      "amd64"
+    ],
+    "supported_suites": [
+      "stonking"
+    ],
+    "description": "Supraviolet Desktop live TV, IPTV and VOD client",
+    "downloads": {
+      "amd64": {
+        "url": "https://raw.githubusercontent.com/soltros/ubuntu_packages/37337e0bfb041fec16ce14e3594207874a26dc03/supraviolet-desktop_0.1.0-1soltros1~stonking_amd64.deb",
+        "sha256": "4710e41b5464fc2b6c7069e65016fbc5b778cd61fceee5f17d2eb3a9da783c10"
+      }
+    }
   }
 }

@@ -19,6 +19,17 @@ Configure the Live TV and Jellyfin commands in the widget to match your installe
 clients. Defaults are `supraviolet-desktop` and `jellyfin-desktop`. The YouTube tile runs `yt-tv`. If you saved a different
 command, change it in the widget settings. Music uses the optional Aonsoku Flatpak.
 
+### Supraviolet Desktop
+
+Install with `sudo apt install supraviolet-desktop`. Open **Supraviolet Desktop**
+from the application menu or choose **Live TV** in Plasma Media Center.
+The Ubuntu 26.10 amd64 build includes the Rust client and pulls in MPV, VLC
+libraries and FFmpeg through APT. Configure your server inside the app.
+
+The client is compiled and launch-tested in its private repository. Only the
+DEB is imported here. For updates, use a new Debian version, pin the tested
+binary by commit and SHA-256 in `packages.json`, then regenerate the catalogue.
+
 ### YT TV
 
 Install with `sudo apt install yt-tv`. Launch **YT TV** from the menu or run
@@ -33,7 +44,7 @@ playback formats and feature availability.
 
 <!-- BEGIN GENERATED PACKAGE LIST -->
 
-**24 standard definitions in [packages.json](packages.json), plus the independently built `xemu-perf` definition.**
+**25 standard definitions in [packages.json](packages.json), plus the independently built `xemu-perf` definition.**
 
 Targets: Ubuntu/Kubuntu 24.04 (`noble`), Ubuntu/Kubuntu 26.04 (`resolute`), Ubuntu/Kubuntu 26.10 (`stonking`). Each release must pass its own CI checks before publication.
 
@@ -55,6 +66,7 @@ Targets: Ubuntu/Kubuntu 24.04 (`noble`), Ubuntu/Kubuntu 26.04 (`resolute`), Ubun
 | `recomplauncher` | RecompLauncher native desktop application | 0.95.0-beta.3 | amd64 | Upstream native DEB; adapted for existing package identity/repository | Upstream prerelease; daily assigned issue | [packages.json](packages.json) |
 | `sharpemu` | Sharpemu | 0.0.10-release.2 | amd64 | Upstream native binary archive | Upstream release; daily assigned issue | [packages.json](packages.json) |
 | `silo` | Silo browser picker with browser profile support | 1.4.1 | amd64 | Upstream native binary archive | Upstream release; daily assigned issue | [packages.json](packages.json) |
+| `supraviolet-desktop` | Supraviolet Desktop live TV, IPTV and VOD client | 0.1.0-1soltros1~stonking | amd64 | Upstream native DEB; stonking only | Locally maintained source | [packages.json](packages.json) |
 | `termsmith` | Termsmith | 0.2.0 | amd64, arm64 | Meson source build | Locally maintained source | [packages.json](packages.json) |
 | `vacuumtube` | VacuumTube YouTube TV desktop client | 2.1.1 | amd64, arm64 | Upstream native DEB | Upstream release; daily assigned issue | [packages.json](packages.json) |
 | `vpn-manager` | Vpn Manager | 0.2.0 | amd64, arm64 | Bundled Python app | Locally maintained source | [packages.json](packages.json) |
