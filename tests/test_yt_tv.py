@@ -85,3 +85,10 @@ for i in range(3):
             fake.chmod(0o755)
             subprocess.run(['/usr/bin/python3','-I',base/'sponsor.py'],check=True,timeout=10,
                            env=dict(HOME=tmp,PATH=tmp))
+
+            fake.write_text('#!/bin/sh\nexit 0\n')
+            for args in [[], ['--help']]:
+                result=subprocess.run(['/usr/bin/python3','-I',base/'sponsor.py',*args],
+                                      env=dict(HOME=tmp,PATH=tmp),capture_output=True,timeout=5)
+                self.assertEqual(result.returncode,0)
+                self.assertEqual(result.stderr,b'')

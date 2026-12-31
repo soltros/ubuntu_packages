@@ -61,7 +61,7 @@ def start(args):
             os._exit(127)
     os.close(incoming)
     os.close(outgoing)
-    return pid, receive, os.fdopen(send, 'wb')
+    return pid, receive, send
 
 
 def serve(receive, pipe, overlay):
@@ -80,8 +80,9 @@ def serve(receive, pipe, overlay):
         cmd = dict(id=seq, method=method, params=params)
         if session:
             cmd['sessionId'] = session
-        pipe.write(json.dumps(cmd).encode() + b'\0')
-        pipe.flush()
+        frame = memoryview(json.dumps(cmd).encode() + b'\0')
+        while frame:
+            frame = frame[os.write(pipe, frame):]
         pending[seq] = (method, session)
 
     buf = bytearray()
@@ -154,7 +155,10 @@ def serve(receive, pipe, overlay):
 
 
 def main():
-    pid, receive, pipe = start([str(HERE/'launch'), *sys.argv[1:]])
+    args = [str(HERE/'launch'), *sys.argv[1:]]
+    if sys.argv[1:] not in ([], ['--windowed']):
+        os.execv(args[0], args)
+    pid, receive, pipe = start(args)
     overlay = None
     if os.environ.get('DISPLAY') and (HERE / 'overlay').exists():
         overlay = subprocess.Popen([HERE / 'overlay'], stdout=subprocess.PIPE)
@@ -163,6 +167,8 @@ def main():
     except (BrokenPipeError, ConnectionResetError):
         pass
     finally:
+        os.close(receive)
+        os.close(pipe)
         if overlay and overlay.poll() is None:
             overlay.terminate()
             overlay.wait()

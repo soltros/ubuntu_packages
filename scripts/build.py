@@ -330,6 +330,7 @@ def build(name, arch, suite, output, allow_restricted=False):
                 write(stage, 'usr/lib/yt-tv/sponsor.js', (src/'sponsor.js').read_text())
                 (stage/'usr/bin').mkdir(parents=True, exist_ok=True)
                 (stage/'usr/bin/yt-tv').symlink_to('../lib/yt-tv/sponsor.py')
+                run(stage/'usr/bin/yt-tv', '--help')
                 overlay = stage/'usr/lib/yt-tv/overlay'
                 overlay.parent.mkdir(parents=True, exist_ok=True)
                 run('cc', '-O2', '-Wall', '-Wextra', '-fstack-protector-strong',
