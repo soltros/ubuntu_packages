@@ -21,7 +21,8 @@ class SuiteTests(unittest.TestCase):
         env.pop('GITHUB_OUTPUT',None)
         rows=json.loads(subprocess.check_output(['python3',str(ROOT/'scripts/matrix.py')],env=env,text=True))['include']
         recipes=json.loads((ROOT/'packages.json').read_text())
-        self.assertEqual(len(rows),len(recipes)*len(SUITES)-1)
+        self.assertEqual(len(rows),sum(len(p.get('supported_suites',SUITES)) for p in recipes.values()))
+        self.assertEqual([r['suite'] for r in rows if r['package']=='plasma-mediacenter'],['stonking'])
         self.assertNotIn(dict(package='quick-settings-tray',suite='noble',ubuntu='24.04'),rows)
         self.assertEqual({r['suite'] for r in rows},set(SUITES))
         for suite,ubuntu in SUITES.items():

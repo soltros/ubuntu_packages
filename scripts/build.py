@@ -173,6 +173,49 @@ Description: {p['description']}
         shutil.copy2(f, output / f.name)
 
 
+def install_mediacenter(src, stage, work):
+    import xml.etree.ElementTree as ET
+    base = 'info.soltros.plasma-mediacenter'
+    plasmoids = stage/'usr/share/plasma/plasmoids'
+    for folder, plugin in [('package', base), ('containment', base+'.containment')]:
+        dest = plasmoids/plugin
+        copytree(src/folder, dest)
+        if json.loads((dest/'metadata.json').read_text())['KPlugin']['Id'] != plugin:
+            raise ValueError('Unexpected Plasma plugin ID: '+plugin)
+        if not (dest/'contents/ui/main.qml').is_file():
+            raise ValueError('Missing Plasma entry point: '+plugin)
+
+    # Replace upstream development paths and browser profile IDs consistently.
+    contents = plasmoids/base/'contents'
+    config = contents/'config/main.xml'
+    defaults = {'supravioletCommand': 'supraviolet-desktop',
+                'jellyfinCommand': 'jellyfin-desktop',
+                'youtubeCommand': 'xdg-open https://www.youtube.com/tv'}
+    tree = ET.parse(config)
+    for key, command in defaults.items():
+        old = tree.find(f".//{{*}}entry[@name='{key}']/{{*}}default").text
+        for path in [config, contents/'ui/main.qml', contents/'ui/configGeneral.qml']:
+            text = path.read_text()
+            if not old or old not in text:
+                raise ValueError(f'Check upstream {key} in {path}')
+            path.write_text(text.replace(old, command))
+    ET.parse(config)
+    compiler = '/usr/lib/qt6/libexec/qmlcachegen'
+    for path in plasmoids.rglob('*.qml'):
+        # Compile as a syntax check. Plasma caches the source for its own Qt version.
+        run(compiler, '-o', work/'check.qmlc', path)
+
+    layout = 'plasma-mediacenter-layout.js'
+    write(stage, 'usr/share/plasma-mediacenter/scripts/'+layout, (src/'scripts'/layout).read_text())
+    binary = stage/'usr/bin/plasma-mediacenter-setup'
+    binary.parent.mkdir(parents=True, exist_ok=True)
+    run('cc', '-O2', '-Wall', '-Wextra', '-fstack-protector-strong', '-D_FORTIFY_SOURCE=2',
+        '-fPIE', '-pie', '-Wl,-z,relro,-z,now', '-s', ROOT/'sources/plasma-mediacenter/setup.c',
+        '-o', binary)
+    run(binary, '--help')
+    write(stage, 'usr/share/doc/plasma-mediacenter/copyright', (src/'LICENSE').read_text())
+
+
 def build(name, arch, suite, output, allow_restricted=False):
     p = PACKAGES[name]
     if suite not in SUITES or suite not in p.get('supported_suites', SUITES):
@@ -277,6 +320,8 @@ def build(name, arch, suite, output, allow_restricted=False):
                 write(stage,'usr/bin/vpn-manager','#!/bin/sh\nexec /usr/bin/python3 /usr/share/vpn-manager/app.py "$@"\n',0o755)
                 write(stage,'usr/share/vpn-manager/vpn-manager-helper','#!/bin/sh\nexport PATH=/usr/sbin:/usr/bin:/sbin:/bin\nexec /usr/bin/python3 -I /usr/share/vpn-manager/helper.py\n',0o755)
                 write(stage,'usr/share/doc/vpn-manager/copyright',(src/'LICENSE').read_text())
+            elif kind == 'plasmoid':
+                install_mediacenter(src, stage, work)
             elif kind == 'extension':
                 dest = stage/'usr/share/gnome-shell/extensions/quick-settings-tray@soltros'
                 copytree(src,dest)

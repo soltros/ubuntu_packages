@@ -6,11 +6,24 @@ Source recipes, pinned downloads, build checks, update reports, and signed APT p
 
 > **Repository status:** Signed APT releases are published through [Releases](https://github.com/soltros/ubuntu_packages/releases). A newly added package appears there only after its complete build passes. Check the [build runs](https://github.com/soltros/ubuntu_packages/actions/workflows/build.yml) for pending packages.
 
+## Plasma Media Center
+
+On Kubuntu 26.10 amd64 with this APT repository enabled, run
+`sudo apt install plasma-mediacenter`. In a Plasma 6 session, open **Add Widgets**
+and select **Plasma Media Center**. For the optional TV desktop, choose
+**Plasma Media Center Desktop** in Desktop Settings, then run
+`plasma-mediacenter-setup` as your desktop user. This adds the widget and tray
+to each desktop in the current activity. Installation leaves your layout unchanged.
+
+Configure the Live TV and Jellyfin commands in the widget to match your installed
+clients. Defaults are `supraviolet-desktop` and `jellyfin-desktop`. YouTube opens
+in your default browser. Music uses the optional Aonsoku Flatpak.
+
 ## Packages
 
 <!-- BEGIN GENERATED PACKAGE LIST -->
 
-**22 standard definitions in [packages.json](packages.json), plus the independently built `xemu-perf` definition.**
+**23 standard definitions in [packages.json](packages.json), plus the independently built `xemu-perf` definition.**
 
 Targets: Ubuntu/Kubuntu 24.04 (`noble`), Ubuntu/Kubuntu 26.04 (`resolute`), Ubuntu/Kubuntu 26.10 (`stonking`). Each release must pass its own CI checks before publication.
 
@@ -27,6 +40,7 @@ Targets: Ubuntu/Kubuntu 24.04 (`noble`), Ubuntu/Kubuntu 26.04 (`resolute`), Ubun
 | `hideout` | Hideout | 0.9.14 | amd64 | D source build | Upstream release; daily assigned issue | [packages.json](packages.json) |
 | `lichii` | Lichii native Switch emulator | 861 | amd64, arm64 | AppImage unpacked in CI; native files in DEB | Upstream release; daily assigned issue | [packages.json](packages.json) |
 | `pantheon-studio` | Pantheon Studio | 0.2.0 | amd64, arm64 | Meson source build | Locally maintained source | [packages.json](packages.json) |
+| `plasma-mediacenter` | Plasma Media Center widget and TV desktop layout for KDE Plasma 6 | 0.1.1+git20261022184635.e500e79 | amd64 | Plasma 6 QML and compiled layout helper; stonking only | Upstream commit; daily assigned issue | [packages.json](packages.json) |
 | `quick-settings-tray` | Quick Settings Tray | 1+git20261224055802.e7531c6 | amd64 | GNOME Shell extension; resolute, stonking only | Upstream commit; daily assigned issue | [packages.json](packages.json) |
 | `recomplauncher` | RecompLauncher native desktop application | 0.95.0-beta.3 | amd64 | Upstream native DEB; adapted for existing package identity/repository | Upstream prerelease; daily assigned issue | [packages.json](packages.json) |
 | `sharpemu` | Sharpemu | 0.0.10-release.2 | amd64 | Upstream native binary archive | Upstream release; daily assigned issue | [packages.json](packages.json) |

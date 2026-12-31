@@ -438,5 +438,26 @@
     "depends": "default-jre, ca-certificates",
     "recommends": "par2",
     "revision": "2soltros1"
+  },
+  "plasma-mediacenter": {
+    "version": "0.1.1+git20261022184635.e500e79",
+    "kind": "plasmoid",
+    "architectures": [
+      "amd64"
+    ],
+    "description": "Plasma Media Center widget and TV desktop layout for KDE Plasma 6",
+    "supported_suites": [
+      "stonking"
+    ],
+    "repo": "soltros/plasma-mediacenter",
+    "rev": "e500e797a48352dfa894f70ca3d0984748ae29b2",
+    "track": {
+      "kind": "commit",
+      "repo": "soltros/plasma-mediacenter",
+      "branch": "main"
+    },
+    "depends": "libc6 (>= 2.34), systemd, plasma-desktop (>= 4:6.0), plasma-workspace, qml6-module-org-kde-plasma-plasma5support, qml6-module-qt-labs-folderlistmodel, qml6-module-qtquick-dialogs, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, xdg-utils",
+    "recommends": "mpv, plasma-widgets-addons",
+    "build_depends": "qt6-declarative-dev-tools"
   }
 }

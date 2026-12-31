@@ -14,7 +14,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
 AUTO = frozenset(('brave', 'chatgpt', 'codex', 'lichii', 'recomplauncher',
                   'sharpemu', 'waterfox', 'vacuumtube', 'fresh', 'bitwarden',
-                  'zettlr', 'discord', 'silo', 'addwater', 'hideout', 'xemu', 'xenia', 'quick-settings-tray'))
+                  'zettlr', 'discord', 'silo', 'addwater', 'hideout', 'xemu', 'xenia', 'quick-settings-tray', 'plasma-mediacenter'))
 SHA256 = re.compile(r'^[a-f0-9]{64}$')
 
 
@@ -72,7 +72,7 @@ def assets_for(track, latest, tag_override=None, release_id=None):
 
 def update_one(name, p, row):
     latest, current = row['latest'], p.get('upstream_version', p['version'])
-    if p['kind'] in ('meson', 'dub', 'xemu', 'xenia', 'extension'):
+    if p['kind'] in ('meson', 'dub', 'xemu', 'xenia', 'extension', 'plasmoid'):
         track = p['track']
         ref = latest if track['kind'] == 'commit' else track.get('prefix', '') + latest
         commit = get_json('https://api.github.com/repos/' + track['repo'] + '/commits/' + urllib.parse.quote(ref, safe=''))
