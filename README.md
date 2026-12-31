@@ -16,14 +16,24 @@ and select **Plasma Media Center**. For the optional TV desktop, choose
 to each desktop in the current activity. Installation leaves your layout unchanged.
 
 Configure the Live TV and Jellyfin commands in the widget to match your installed
-clients. Defaults are `supraviolet-desktop` and `jellyfin-desktop`. YouTube opens
-in your default browser. Music uses the optional Aonsoku Flatpak.
+clients. Defaults are `supraviolet-desktop` and `jellyfin-desktop`. The YouTube tile runs `yt-tv`. If you saved a different
+command, change it in the widget settings. Music uses the optional Aonsoku Flatpak.
+
+### YT TV
+
+Install with `sudo apt install yt-tv`. Launch **YT TV** from the menu or run
+`yt-tv --windowed` for a window. The full-screen default opens youtube.com/tv
+with a Samsung Smart TV user agent. Google Chrome is preferred, followed by
+Brave and Chromium. Each browser uses a separate persistent profile. Use
+the arrow keys, Enter and Escape to navigate and Alt+F4 to exit.
+This unofficial client depends on YouTube's TV site for sign-in, linking,
+playback formats and feature availability.
 
 ## Packages
 
 <!-- BEGIN GENERATED PACKAGE LIST -->
 
-**23 standard definitions in [packages.json](packages.json), plus the independently built `xemu-perf` definition.**
+**24 standard definitions in [packages.json](packages.json), plus the independently built `xemu-perf` definition.**
 
 Targets: Ubuntu/Kubuntu 24.04 (`noble`), Ubuntu/Kubuntu 26.04 (`resolute`), Ubuntu/Kubuntu 26.10 (`stonking`). Each release must pass its own CI checks before publication.
 
@@ -51,6 +61,7 @@ Targets: Ubuntu/Kubuntu 24.04 (`noble`), Ubuntu/Kubuntu 26.04 (`resolute`), Ubun
 | `waterfox` | Waterfox | 6.7.11 | amd64, arm64 | Upstream native binary archive | Upstream release; daily assigned issue | [packages.json](packages.json) |
 | `xemu` | Native original Xbox emulator | 0.8.141 | amd64, arm64 | Native source build with upstream Debian rules | Upstream release; daily assigned issue | [packages.json](packages.json) |
 | `xenia` | Xenia | 0~git95a5c3e | amd64 | Native Linux source build | Upstream commit; daily assigned issue | [packages.json](packages.json) |
+| `yt-tv` | Full-screen YouTube for TV with a dedicated Chrome profile | 1.0.0 | amd64 | Native Chrome app launcher; stonking only | Locally maintained source | [packages.json](packages.json) |
 | `zettlr` | Zettlr Markdown editor | 4.11.1 | amd64 | Upstream native DEB | Upstream release_asset; daily assigned issue | [packages.json](packages.json) |
 | `xemu-perf` | XEMU (Optimizations) | 0.8.141-1soltrosperf1 (+ target suite) | amd64 | Native source build with pinned Vulkan cache patch | Dedicated daily source/patch checks and assigned issue | [package.json](experiments/xemu/package.json) |
 

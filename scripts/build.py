@@ -190,7 +190,7 @@ def install_mediacenter(src, stage, work):
     config = contents/'config/main.xml'
     defaults = {'supravioletCommand': 'supraviolet-desktop',
                 'jellyfinCommand': 'jellyfin-desktop',
-                'youtubeCommand': 'xdg-open https://www.youtube.com/tv'}
+                'youtubeCommand': 'yt-tv'}
     tree = ET.parse(config)
     for key, command in defaults.items():
         old = tree.find(f".//{{*}}entry[@name='{key}']/{{*}}default").text
@@ -320,6 +320,15 @@ def build(name, arch, suite, output, allow_restricted=False):
                 write(stage,'usr/bin/vpn-manager','#!/bin/sh\nexec /usr/bin/python3 /usr/share/vpn-manager/app.py "$@"\n',0o755)
                 write(stage,'usr/share/vpn-manager/vpn-manager-helper','#!/bin/sh\nexport PATH=/usr/sbin:/usr/bin:/sbin:/bin\nexec /usr/bin/python3 -I /usr/share/vpn-manager/helper.py\n',0o755)
                 write(stage,'usr/share/doc/vpn-manager/copyright',(src/'LICENSE').read_text())
+            elif kind == 'yt-tv':
+                binary = stage/'usr/bin/yt-tv'
+                binary.parent.mkdir(parents=True, exist_ok=True)
+                run('cc', '-O2', '-Wall', '-Wextra', '-fstack-protector-strong',
+                    '-D_FORTIFY_SOURCE=2', '-fPIE', '-pie', '-Wl,-z,relro,-z,now',
+                    '-s', src/'yt-tv.c', '-o', binary)
+                run('desktop-file-validate', src/'yt-tv.desktop')
+                write(stage, 'usr/share/applications/yt-tv.desktop', (src/'yt-tv.desktop').read_text())
+                write(stage, 'usr/share/icons/hicolor/scalable/apps/yt-tv.svg', (src/'yt-tv.svg').read_text())
             elif kind == 'plasmoid':
                 install_mediacenter(src, stage, work)
             elif kind == 'extension':

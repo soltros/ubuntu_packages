@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=YT TV
+GenericName=YouTube for TV
+Comment=Watch YouTube in a full-screen TV interface
+Exec=yt-tv
+Icon=yt-tv
+StartupWMClass=yt-tv
+Terminal=false
+Categories=AudioVideo;Video;TV;
+Keywords=YouTube;Streaming;Media Center;
+Actions=Windowed;
+
+[Desktop Action Windowed]
+Name=Open in a Window
+Exec=yt-tv --windowed

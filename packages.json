@@ -457,7 +457,22 @@
       "branch": "main"
     },
     "depends": "libc6 (>= 2.34), systemd, plasma-desktop (>= 4:6.0), plasma-workspace, qml6-module-org-kde-plasma-plasma5support, qml6-module-qt-labs-folderlistmodel, qml6-module-qtquick-dialogs, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, xdg-utils",
-    "recommends": "mpv, plasma-widgets-addons",
-    "build_depends": "qt6-declarative-dev-tools"
+    "recommends": "mpv, plasma-widgets-addons, yt-tv",
+    "build_depends": "qt6-declarative-dev-tools",
+    "revision": "1soltros2"
+  },
+  "yt-tv": {
+    "version": "1.0.0",
+    "kind": "yt-tv",
+    "architectures": [
+      "amd64"
+    ],
+    "description": "Full-screen YouTube for TV with a dedicated Chrome profile",
+    "supported_suites": [
+      "stonking"
+    ],
+    "local": "sources/yt-tv",
+    "depends": "libc6 (>= 2.34), google-chrome-stable | brave-browser | chromium-browser | chromium",
+    "build_depends": "desktop-file-utils"
   }
 }
